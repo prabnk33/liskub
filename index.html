@@ -545,7 +545,7 @@ const FONT_R="AAEAAAAPAIAAAwBwR0RFRgJ3AtIAAFhsAAAAIkdQT1NEdkx1AABYkAAAACBHU1VCJ6
 // ---------- i18n ----------
 const S = {
  uk:{logs:"Колоди",sawn:"Пиломатеріал",len:"Довжина",dia:"Діаметр",thk:"Товщина",wid:"Ширина",qty:"Штук",m:"м",cm:"см",mm:"мм",pcs:"шт",
-  vol:"Об'єм",sum:"сума",newList:"Новий список",empty:"Введіть довжину і діаметр, натисніть +.\nДовжина залишається — далі вводьте лише діаметри.",
+  vol:"Об'єм",sum:"сума",newList:"Новий список",empty:"Введіть довжину і діаметр, натисніть +.",
   emptySawn:"Введіть товщину, ширину, довжину і кількість, натисніть +.",
   settings:"Налаштування",method:"Метод для колод",gost:"ГОСТ 2708-75",cyl:"Циліндр (формула)",
   odd:"Непарні діаметри (від 14 см)",interp:"Інтерполяція",roundUp:"До парного ↑",
@@ -560,7 +560,7 @@ const S = {
   testNote:"Тестова версія. Помітили помилку в розрахунку — надішліть скріншот.",
   undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³"},
  en:{logs:"Logs",sawn:"Lumber",len:"Length",dia:"Diameter",thk:"Thick",wid:"Width",qty:"Pcs",m:"m",cm:"cm",mm:"mm",pcs:"pcs",
-  vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.\nLength stays — keep entering diameters.",
+  vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.",
   emptySawn:"Enter thickness, width, length and pieces, tap +.",
   settings:"Settings",method:"Log method",gost:"GOST 2708-75",cyl:"Cylinder (formula)",
   odd:"Odd diameters (14 cm+)",interp:"Interpolate",roundUp:"Round up to even",
@@ -723,7 +723,7 @@ function add(){
     if(!(D>0)){ s.f="D"; renderEntry(); toast(t("needBoth")); return; }
     const o=logVol(L,D);
     st.logs.push({L,D,v:o.v,src:o.src});
-    s.D=""; s.f="D";
+    s.L=""; s.D=""; s.f="L";
   } else {
     const s=inp.sawn, a=num(s.t), b=num(s.w), L=num(s.L), n=Math.max(1,Math.round(num(s.n)||1));
     if(!(a>0&&b>0&&L>0)){ toast(t("needBoth")); return; }
@@ -780,7 +780,7 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.7 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.8 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
