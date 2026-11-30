@@ -588,7 +588,7 @@ if(st.lastL) inp.logs.L = st.lastL;
 const t = k => (S[cfg.lang]||S.uk)[k] || k;
 const $ = id => document.getElementById(id);
 const num = s => { if(s===""||s==null) return NaN; return parseFloat(String(s).replace(",",".")); };
-const f3 = v => (Math.round(v*1000)/1000).toFixed(3);
+const f3 = v => (Math.round(v*10000)/10000).toFixed(4);
 const fmtMoney = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
 const fmtN = s => String(s).replace(".",",");
 
@@ -681,7 +681,7 @@ function totals(){
 function renderSummary(){
   const {cnt,vol}=totals(); const p=num(cfg.price);
   $("sumCount").textContent=cnt; $("sumVol").textContent=f3(vol);
-  $("sumMoney").textContent = p>0 ? fmtMoney(Math.round(vol*1000)/1000*p)+" "+cfg.cur : "—";
+  $("sumMoney").textContent = p>0 ? fmtMoney(Math.round(vol*10000)/10000*p)+" "+cfg.cur : "—";
   $("tCount").textContent=t("pcs");
   $("tMoney").textContent = p>0 ? (fmtN(cfg.price)+" "+cfg.cur+t("perM3")) : t("setPrice");
 }
@@ -766,7 +766,7 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.5 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.6 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
@@ -835,7 +835,7 @@ function reportText(){
     lines.push(`${t("total")}: ${st.sawn.reduce((a,r)=>a+r.n,0)} ${t("pcs")}, ${f3(v)} м³`);
   }
   if(st.logs.length && st.sawn.length) lines.push("", `${t("total")}: ${f3(grand)} м³`);
-  if(p>0) lines.push(`${t("money")}: ${f3(grand)} м³ × ${fmtN(cfg.price)} ${cfg.cur} = ${fmtMoney(Math.round(grand*1000)/1000*p)} ${cfg.cur}`);
+  if(p>0) lines.push(`${t("money")}: ${f3(grand)} м³ × ${fmtN(cfg.price)} ${cfg.cur} = ${fmtMoney(Math.round(grand*10000)/10000*p)} ${cfg.cur}`);
   if(st.logs.some(r=>r.src==="formula")) lines.push("* "+t("outOfTable"));
   return lines.join("\n");
 }
@@ -913,7 +913,7 @@ function buildPdf(){
   if(p>0){
     doc.setFillColor(238,244,239); doc.rect(L,y-5,R-L,10,"F");
     F("normal",10); doc.text(`${f3(grand)} м³ × ${fmtN(cfg.price)} ${cfg.cur}`, L+3, y+1.5);
-    F("bold",13); doc.text(`${fmtMoney(Math.round(grand*1000)/1000*p)} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
+    F("bold",13); doc.text(`${fmtMoney(Math.round(grand*10000)/10000*p)} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
   }
   if(st.logs.some(r=>r.src==="formula")){ F("normal",8); doc.setTextColor(120); doc.text("* "+t("outOfTable"), L, y); }
   const n=doc.getNumberOfPages();
