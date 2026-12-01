@@ -46,6 +46,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .field.on{border-bottom-color:var(--brand2);background:#eef4ef}
 .field .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .field .val{font-size:40px;font-weight:700;line-height:1.1;min-height:44px;font-variant-numeric:tabular-nums}
+.field .val.sel{background:#b9d6c3;border-radius:6px;padding:0 4px}
 .field .val.ph{color:#c9c4b8;font-weight:500}
 .field .unit{font-size:14px;color:var(--muted)}
 .x{font-size:22px;color:var(--muted);padding-bottom:22px}
@@ -77,12 +78,14 @@ tr.last td{background:#f2f7f3}
 body.kbhidden .pad,body.kbhidden .padbar{display:none}
 body.kbhidden .kbshow{display:grid}
 body.kbhidden .list{padding-bottom:96px}
-.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;background:var(--keybg);padding:4px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.k{height:50px;border-radius:10px;background:var(--key);color:var(--keyink);font-size:24px;font-weight:500;box-shadow:0 1px 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;background:var(--keybg);padding:4px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:22px;gap:6px}
+.k{grid-row:span 2;height:auto;border-radius:10px;background:var(--key);color:var(--keyink);font-size:24px;font-weight:500;box-shadow:0 1px 0 rgba(0,0,0,.18);display:grid;place-items:center}
 .k:active{background:#ece8de}
 .k.fn{background:#c7c1b3;font-size:16px;font-weight:600}
 .k.hold{background:#e8c9a0;transition:background .2s}
-.k.add{background:var(--brand2);color:#fff;grid-row:span 2;height:auto;font-size:30px}
+.k.add{background:var(--brand2);color:#fff;grid-column:4;grid-row:6/9;font-size:30px}
+.k[data-k=back]{grid-column:4;grid-row:1/3}
+.k[data-k=next]{grid-column:4;grid-row:3/6;font-size:18px}
 .k.add:active{background:var(--brand)}
 .k svg{width:24px;height:24px}
 /* sheets */
@@ -545,7 +548,7 @@ const FONT_R="AAEAAAAPAIAAAwBwR0RFRgJ3AtIAAFhsAAAAIkdQT1NEdkx1AABYkAAAACBHU1VCJ6
 // ---------- i18n ----------
 const S = {
  uk:{logs:"Колоди",sawn:"Пиломатеріал",len:"Довжина",dia:"Діаметр",thk:"Товщина",wid:"Ширина",qty:"Штук",m:"м",cm:"см",mm:"мм",pcs:"шт",
-  vol:"Об'єм",sum:"сума",newList:"Новий список",empty:"Введіть довжину і діаметр, натисніть +.",
+  vol:"Об'єм",sum:"сума",newList:"Новий список",empty:"Введіть довжину і діаметр, натисніть +.\nЦифри залишаються — змініть лише те, що інше.",
   emptySawn:"Введіть товщину, ширину, довжину і кількість, натисніть +.",
   settings:"Налаштування",method:"Метод для колод",gost:"ГОСТ 2708-75",cyl:"Циліндр (формула)",
   odd:"Непарні діаметри (від 14 см)",interp:"Інтерполяція",roundUp:"До парного ↑",
@@ -560,7 +563,7 @@ const S = {
   testNote:"Тестова версія. Помітили помилку в розрахунку — надішліть скріншот.",
   undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³"},
  en:{logs:"Logs",sawn:"Lumber",len:"Length",dia:"Diameter",thk:"Thick",wid:"Width",qty:"Pcs",m:"m",cm:"cm",mm:"mm",pcs:"pcs",
-  vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.",
+  vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.\nNumbers stay — change only what is different.",
   emptySawn:"Enter thickness, width, length and pieces, tap +.",
   settings:"Settings",method:"Log method",gost:"GOST 2708-75",cyl:"Cylinder (formula)",
   odd:"Odd diameters (14 cm+)",interp:"Interpolate",roundUp:"Round up to even",
@@ -650,11 +653,12 @@ function renderEntry(){
       <div class="result"><span class="rk">${t("vol")}</span><span class="rv">${res||"—"}<small>м³</small></span></div>
       <div class="note"></div>`;
   }
-  el.querySelectorAll(".field").forEach(f=>f.onclick=()=>{ inp[mode].f=f.dataset.f; if(kbHidden) setKb(false); renderEntry(); });
+  el.querySelectorAll(".field").forEach(f=>f.onclick=()=>{ inp[mode].f=f.dataset.f; inp[mode].sel=true; if(kbHidden) setKb(false); renderEntry(); });
   $("kNext").textContent = mode==="logs" ? "L ⇄ Ø" : "→";
 }
 function fieldHTML(key,lab,val,ph,unit,active){
-  const shown = val==="" ? `<span class="val ph">${ph}</span>` : `<span class="val">${fmtN(val)}</span>`;
+  const sel = active===key && inp[mode].sel && val!=="";
+  const shown = val==="" ? `<span class="val ph">${ph}</span>` : `<span class="val${sel?" sel":""}">${fmtN(val)}</span>`;
   return `<div class="field${active===key?" on":""}" data-f="${key}"><div class="lab">${lab}, ${unit}</div>${shown}</div>`;
 }
 function renderList(){
@@ -701,6 +705,8 @@ function persist(){ st.lastL = inp.logs.L; store.set("cur",st); store.set("mode"
 const order = {logs:["L","D"], sawn:["t","w","L","n"]};
 function press(k){
   const s=inp[mode]; const f=s.f; let v=s[f];
+  const sel=s.sel; s.sel=false;
+  if(sel && (/^[0-9]$/.test(k)||k===","||k==="back")) v="";
   if(/^[0-9]$/.test(k)){
     if(v==="0") v="";
     const dec=v.split(/[.,]/)[1];
@@ -708,10 +714,10 @@ function press(k){
     if(v.replace(/[.,]/,"").length>=6) return;
     s[f]=v+k;
   } else if(k===","){
-    if(f==="n") return;
-    if(!/[.,]/.test(v)) s[f]=(v||"0")+",";
-  } else if(k==="back"){ s[f]=v.slice(0,-1); }
-  else if(k==="next"){ const o=order[mode]; s.f=o[(o.indexOf(f)+1)%o.length]; }
+    if(f==="n"){ s[f]=v; renderEntry(); return; }
+    if(!/[.,]/.test(v)) s[f]=(v||"0")+","; else s[f]=v;
+  } else if(k==="back"){ s[f]= sel ? (f==="n"?"1":"") : v.slice(0,-1); }
+  else if(k==="next"){ const o=order[mode]; s.f=o[(o.indexOf(f)+1)%o.length]; s.sel=true; }
   else if(k==="add"){ add(); return; }
   else if(k==="undo"){ undo(); return; }
   renderEntry();
@@ -723,12 +729,12 @@ function add(){
     if(!(D>0)){ s.f="D"; renderEntry(); toast(t("needBoth")); return; }
     const o=logVol(L,D);
     st.logs.push({L,D,v:o.v,src:o.src});
-    s.L=""; s.D=""; s.f="L";
+    s.f="D"; s.sel=true;
   } else {
     const s=inp.sawn, a=num(s.t), b=num(s.w), L=num(s.L), n=Math.max(1,Math.round(num(s.n)||1));
     if(!(a>0&&b>0&&L>0)){ toast(t("needBoth")); return; }
     st.sawn.push({t:a,w:b,L,n,v:sawnVol(a,b,L,n)});
-    s.t=""; s.w=""; s.L=""; s.n="1"; s.f="t";
+    s.f="n"; s.sel=true;
   }
   if(navigator.vibrate) try{navigator.vibrate(10)}catch(e){}
   persist(); renderEntry(); renderList();
@@ -742,8 +748,8 @@ function undo(){
 $("pad").addEventListener("click",e=>{ const b=e.target.closest("[data-k]"); if(!b) return; if(b.dataset.k==="back" && heldBack){ heldBack=false; return; } press(b.dataset.k); });
 // Hold ⌫: 1 s clears the current number, 2 s clears all fields.
 let heldBack=false, hT1=null, hT2=null;
-function clearField(){ const s=inp[mode]; s[s.f] = (mode==="sawn" && s.f==="n") ? "1" : ""; renderEntry(); }
-function clearAll(){ const s=inp[mode]; if(mode==="logs"){ s.L=""; s.D=""; s.f="L"; } else { s.t=""; s.w=""; s.L=""; s.n="1"; s.f="t"; } persist(); renderEntry(); }
+function clearField(){ const s=inp[mode]; s.sel=false; s[s.f] = (mode==="sawn" && s.f==="n") ? "1" : ""; renderEntry(); }
+function clearAll(){ const s=inp[mode]; s.sel=false; if(mode==="logs"){ s.L=""; s.D=""; s.f="L"; } else { s.t=""; s.w=""; s.L=""; s.n="1"; s.f="t"; } persist(); renderEntry(); }
 function buzz(){ if(navigator.vibrate) try{navigator.vibrate(25)}catch(e){} }
 function holdEnd(){ clearTimeout(hT1); clearTimeout(hT2); hT1=hT2=null; const k=document.querySelector('[data-k="back"]'); if(k) k.classList.remove("hold"); }
 (function(){ const k=document.querySelector('[data-k="back"]');
@@ -780,7 +786,7 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.8 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.9 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
