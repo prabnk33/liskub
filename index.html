@@ -59,7 +59,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .summary{display:flex;gap:8px;padding:10px 14px;background:#ebe7dd;border-bottom:1px solid var(--line);font-size:14px}
 .summary .s{flex:1}
 .summary .s .n{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
-.summary .money{cursor:pointer;border-radius:8px;margin:-4px -6px;padding:4px 6px}
+.summary .money{flex:1.5;white-space:nowrap;cursor:pointer;border-radius:8px;margin:-4px -6px;padding:4px 6px}
 .summary .money:active{background:#ddd7ca}
 .summary .s .t{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
 .list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card)}
@@ -67,6 +67,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{position:sticky;top:0;background:#faf8f3;font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left;width:40px}
 td{padding:9px 10px;text-align:right;border-bottom:1px solid #f0ece3;font-size:16px}
+.withp th,.withp td{padding-left:4px;padding-right:5px}
+.withp td{font-size:14px}
+.withp td:first-child,.withp th:first-child{width:28px}
+td.amt{font-weight:700;white-space:nowrap}
+td.amt .each{font-size:11px;font-weight:500;color:var(--muted)}
 tr.row:active td{background:#f3efe6}
 tr.last td{background:#f2f7f3}
 .empty{padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
@@ -552,7 +557,7 @@ const S = {
   emptySawn:"Введіть товщину, ширину, довжину і кількість, натисніть +.",
   settings:"Налаштування",method:"Метод для колод",gost:"ГОСТ 2708-75",cyl:"Циліндр (формула)",
   odd:"Непарні діаметри (від 14 см)",interp:"Інтерполяція",roundUp:"До парного ↑",
-  price:"Ціна за м³",currency:"Валюта",setPrice:"Вказати ціну",hideKb:"Сховати клавіатуру",share:"Поділитися PDF",sharing:"Готую PDF…",nothing:"Список порожній",shareFail:"Меню «Поділитися» тут недоступне. Відкрийте PDF — і поділіться ним звідти.",openPdf:"Відкрити PDF",page:"Сторінка",method2:"Метод",priceHint:"Ціна застосовується до всього списку. Сума рахується з округленого об'єму.",lang:"Мова",done:"Готово",
+  price:"Ціна за м³",currency:"Валюта",setPrice:"Вказати ціну",hideKb:"Сховати клавіатуру",share:"Поділитися PDF",sharing:"Готую PDF…",nothing:"Список порожній",shareFail:"Меню «Поділитися» тут недоступне. Відкрийте PDF — і поділіться ним звідти.",openPdf:"Відкрити PDF",page:"Сторінка",method2:"Метод",priceHint:"Ціна застосовується до всього списку. Сума — це сума всіх рядків.",lang:"Мова",done:"Готово",
   lists:"Списки",save:"Зберегти",saveAs:"Зберегти як новий",newL:"Новий список",open:"Відкрити",del:"Видалити",
   client:"Клієнт / постачальник",notes:"Примітки",listTitle:"Назва списку",noSaved:"Збережених списків ще немає.",
   report:"Звіт",copy:"Копіювати",copied:"Скопійовано — вставте у WhatsApp",copyFail:"Не вдалося скопіювати — виділіть текст вручну",
@@ -561,13 +566,13 @@ const S = {
   needBoth:"Введіть обидва значення",storeWarn:"Списки зберігаються лише на цьому телефоні.",
   hintOdd:"Інтерполяція дає 25 см × 3 м = 0.171 м³ (як Timberlog). «До парного» рахує 25 см як 26 см.",
   testNote:"Тестова версія. Помітили помилку в розрахунку — надішліть скріншот.",
-  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³"},
+  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³",each:"по",perPc:"Ціна за шт",twS:"Т×Ш",lS:"Д"},
  en:{logs:"Logs",sawn:"Lumber",len:"Length",dia:"Diameter",thk:"Thick",wid:"Width",qty:"Pcs",m:"m",cm:"cm",mm:"mm",pcs:"pcs",
   vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.\nNumbers stay — change only what is different.",
   emptySawn:"Enter thickness, width, length and pieces, tap +.",
   settings:"Settings",method:"Log method",gost:"GOST 2708-75",cyl:"Cylinder (formula)",
   odd:"Odd diameters (14 cm+)",interp:"Interpolate",roundUp:"Round up to even",
-  price:"Price per m³",currency:"Currency",setPrice:"Set price",hideKb:"Hide keypad",share:"Share PDF",sharing:"Preparing PDF…",nothing:"The list is empty",shareFail:"The share menu isn't available here. Open the PDF and share it from there.",openPdf:"Open PDF",page:"Page",method2:"Method",priceHint:"Price applies to the whole list. Total uses the rounded volume.",lang:"Language",done:"Done",
+  price:"Price per m³",currency:"Currency",setPrice:"Set price",hideKb:"Hide keypad",share:"Share PDF",sharing:"Preparing PDF…",nothing:"The list is empty",shareFail:"The share menu isn't available here. Open the PDF and share it from there.",openPdf:"Open PDF",page:"Page",method2:"Method",priceHint:"Price applies to the whole list. The total is the sum of all rows.",lang:"Language",done:"Done",
   lists:"Lists",save:"Save",saveAs:"Save as new",newL:"New list",open:"Open",del:"Delete",
   client:"Customer / supplier",notes:"Notes",listTitle:"List name",noSaved:"No saved lists yet.",
   report:"Report",copy:"Copy",copied:"Copied — paste into WhatsApp",copyFail:"Couldn't copy — select the text manually",
@@ -576,7 +581,7 @@ const S = {
   needBoth:"Enter both values",storeWarn:"Lists are stored on this phone only.",
   hintOdd:"Interpolate gives 25 cm × 3 m = 0.171 m³ (same as Timberlog). Round up treats 25 cm as 26 cm.",
   testNote:"Test version. If a number looks wrong, send a screenshot.",
-  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³"}
+  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³",each:"each",perPc:"Per piece",twS:"T×W",lS:"L"}
 };
 // ---------- storage ----------
 const store = {
@@ -593,7 +598,7 @@ const t = k => (S[cfg.lang]||S.uk)[k] || k;
 const $ = id => document.getElementById(id);
 const num = s => { if(s===""||s==null) return NaN; return parseFloat(String(s).replace(",",".")); };
 const f3 = v => (Math.round(v*10000)/10000).toFixed(4);
-const fmtMoney = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
+const fmtMoney = v => (Math.round(v*100)/100).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtN = s => String(s).replace(".",",");
 
 // ---------- volume ----------
@@ -661,17 +666,26 @@ function fieldHTML(key,lab,val,ph,unit,active){
   const shown = val==="" ? `<span class="val ph">${ph}</span>` : `<span class="val${sel?" sel":""}">${fmtN(val)}</span>`;
   return `<div class="field${active===key?" on":""}" data-f="${key}"><div class="lab">${lab}, ${unit}</div>${shown}</div>`;
 }
+// money per row: rounded row volume × price, to the cent
+function rowAmt(r){ const p=num(cfg.price); if(!(p>0)) return null; return Math.round(r.v*p*100)/100; }
+function sumAmt(rows){ return Math.round(rows.reduce((a,r)=>a+rowAmt(r),0)*100)/100; }
+function eachAmt(r){ const a=rowAmt(r); return a==null ? null : Math.round(a/(r.n||1)*100)/100; }
 function renderList(){
   const el=$("list");
   const rows = mode==="logs" ? st.logs : st.sawn;
+  const hasP = num(cfg.price)>0;
+  const mh = hasP ? `<th>${cfg.cur}</th>` : "";
+  const mc = r => hasP ? `<td class="amt">${fmtMoney(rowAmt(r))}${mode==="sawn"&&r.n>1?`<div class="each">${t("each")} ${fmtMoney(eachAmt(r))}</div>`:""}</td>` : "";
+  el.classList.toggle("withp", hasP);
   if(!rows.length){ el.innerHTML=`<div class="empty">${(mode==="logs"?t("empty"):t("emptySawn")).replace("\n","<br>")}<br><br><span style="font-size:12px">${t("testNote")}</span></div>`; }
   else if(mode==="logs"){
-    el.innerHTML=`<table><thead><tr><th>#</th><th>${t("len")}, ${t("m")}</th><th>${t("dia")}, ${t("cm")}</th><th>${t("vol")}, м³</th></tr></thead><tbody>`+
-      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.L)}</td><td>${fmtN(r.D)}</td><td>${f3(r.v)}${r.src==="formula"?"*":""}</td></tr>`).reverse().join("")+
+    el.innerHTML=`<table><thead><tr><th>#</th><th>${t("len")}, ${t("m")}</th><th>${t("dia")}, ${t("cm")}</th><th>${t("vol")}, м³</th>${mh}</tr></thead><tbody>`+
+      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.L)}</td><td>${fmtN(r.D)}</td><td>${f3(r.v)}${r.src==="formula"?"*":""}</td>${mc(r)}</tr>`).reverse().join("")+
       `</tbody></table>`;
   } else {
-    el.innerHTML=`<table><thead><tr><th>#</th><th>${t("thk")}×${t("wid")}, ${t("mm")}</th><th>${t("len")}, ${t("m")}</th><th>${t("qty")}</th><th>м³</th></tr></thead><tbody>`+
-      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.t)}×${fmtN(r.w)}</td><td>${fmtN(r.L)}</td><td>${r.n}</td><td>${f3(r.v)}</td></tr>`).reverse().join("")+
+    el.innerHTML=(hasP ? `<table><thead><tr><th>#</th><th>${t("twS")}, ${t("mm")}</th><th>${t("lS")}, ${t("m")}</th><th>${t("pcs")}</th><th>м³</th>${mh}</tr></thead><tbody>`
+      : `<table><thead><tr><th>#</th><th>${t("thk")}×${t("wid")}, ${t("mm")}</th><th>${t("len")}, ${t("m")}</th><th>${t("qty")}</th><th>м³</th></tr></thead><tbody>`)+
+      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.t)}×${fmtN(r.w)}</td><td>${fmtN(r.L)}</td><td>${r.n}</td><td>${f3(r.v)}</td>${mc(r)}</tr>`).reverse().join("")+
       `</tbody></table>`;
   }
   el.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>openRow(+tr.dataset.i));
@@ -686,7 +700,7 @@ function totals(){
 function renderSummary(){
   const {cnt,vol}=totals(); const p=num(cfg.price);
   $("sumCount").textContent=cnt; $("sumVol").textContent=f3(vol);
-  $("sumMoney").textContent = p>0 ? fmtMoney(Math.round(vol*10000)/10000*p)+" "+cfg.cur : "—";
+  $("sumMoney").textContent = p>0 ? fmtMoney(sumAmt(mode==="logs"?st.logs:st.sawn))+" "+cfg.cur : "—";
   $("tCount").textContent=t("pcs");
   $("tMoney").textContent = p>0 ? (fmtN(cfg.price)+" "+cfg.cur+t("perM3")) : t("setPrice");
 }
@@ -786,12 +800,12 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 0.9 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 1.1 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
   }));
-  $("iPrice").oninput=e=>{ cfg.price=e.target.value.replace(/\s/g,"").replace(",","."); persist(); renderSummary(); };
+  $("iPrice").oninput=e=>{ cfg.price=e.target.value.replace(/\s/g,"").replace(",","."); persist(); renderList(); };
   $("sDone").onclick=closeSheets;
   openSheet("shSettings");
 };
@@ -806,8 +820,8 @@ function openPrice(){
    <div class="hint">${t("priceHint")}</div>
    <button class="btn" id="pDone">${t("done")}</button>`;
   const inpEl=$("pPrice");
-  inpEl.oninput=e=>{ cfg.price=e.target.value.replace(/\s/g,"").replace(",","."); persist(); renderSummary(); };
-  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ cfg.cur=b.dataset.v; el.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b)); persist(); renderSummary(); });
+  inpEl.oninput=e=>{ cfg.price=e.target.value.replace(/\s/g,"").replace(",","."); persist(); renderList(); };
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ cfg.cur=b.dataset.v; el.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b)); persist(); renderList(); });
   $("pDone").onclick=closeSheets;
   openSheet("shPrice");
   setTimeout(()=>{ try{ inpEl.focus(); inpEl.select(); }catch(e){} },250);
@@ -845,17 +859,17 @@ function reportText(){
   if(st.logs.length){
     const v=st.logs.reduce((a,r)=>a+r.v,0); grand+=v;
     lines.push(""); lines.push("— "+t("logs")+" ("+(cfg.method==="cyl"?t("cyl"):t("gost"))+") —");
-    st.logs.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.L)} ${t("m")} × ${fmtN(r.D)} ${t("cm")} = ${f3(r.v)} м³${r.src==="formula"?" *":""}`));
+    st.logs.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.L)} ${t("m")} × ${fmtN(r.D)} ${t("cm")} = ${f3(r.v)} м³${r.src==="formula"?" *":""}${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}`:""}`));
     lines.push(`${t("total")}: ${st.logs.length} ${t("pcs")}, ${f3(v)} м³`);
   }
   if(st.sawn.length){
     const v=st.sawn.reduce((a,r)=>a+r.v,0); grand+=v;
     lines.push(""); lines.push("— "+t("sawn")+" —");
-    st.sawn.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.t)}×${fmtN(r.w)} ${t("mm")} × ${fmtN(r.L)} ${t("m")} × ${r.n} = ${f3(r.v)} м³`));
+    st.sawn.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.t)}×${fmtN(r.w)} ${t("mm")} × ${fmtN(r.L)} ${t("m")} × ${r.n} = ${f3(r.v)} м³${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}${r.n>1?` (${t("each")} ${fmtMoney(eachAmt(r))})`:""}`:""}`));
     lines.push(`${t("total")}: ${st.sawn.reduce((a,r)=>a+r.n,0)} ${t("pcs")}, ${f3(v)} м³`);
   }
   if(st.logs.length && st.sawn.length) lines.push("", `${t("total")}: ${f3(grand)} м³`);
-  if(p>0) lines.push(`${t("money")}: ${f3(grand)} м³ × ${fmtN(cfg.price)} ${cfg.cur} = ${fmtMoney(Math.round(grand*10000)/10000*p)} ${cfg.cur}`);
+  if(p>0) lines.push(`${t("money")}: ${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur} (${fmtN(cfg.price)} ${cfg.cur}${t("perM3")})`);
   if(st.logs.some(r=>r.src==="formula")) lines.push("* "+t("outOfTable"));
   return lines.join("\n");
 }
@@ -917,23 +931,25 @@ function buildPdf(){
   if(st.logs.length){
     const v=st.logs.reduce((a,r)=>a+r.v,0); grand+=v;
     table(t("logs")+" — "+(cfg.method==="cyl"?t("cyl"):t("gost")),
-      [{h:"№",x:L,a:"left"},{h:t("len")+", "+t("m"),x:85},{h:t("dia")+", "+t("cm"),x:140},{h:t("vol")+", м³",x:R}],
-      st.logs.map((r,i)=>[i+1, fmtN(r.L), fmtN(r.D), f3(r.v)+(r.src==="formula"?"*":"")]),
+      p>0 ? [{h:"№",x:L,a:"left"},{h:t("len")+", "+t("m"),x:70},{h:t("dia")+", "+t("cm"),x:110},{h:t("vol")+", м³",x:150},{h:t("money")+", "+cfg.cur,x:R}]
+          : [{h:"№",x:L,a:"left"},{h:t("len")+", "+t("m"),x:85},{h:t("dia")+", "+t("cm"),x:140},{h:t("vol")+", м³",x:R}],
+      st.logs.map((r,i)=>{ const a=[i+1, fmtN(r.L), fmtN(r.D), f3(r.v)+(r.src==="formula"?"*":"")]; if(p>0) a.push(fmtMoney(rowAmt(r))); return a; }),
       [`${t("total")}: ${st.logs.length} ${t("pcs")}`, `${f3(v)} м³`]);
   }
   if(st.sawn.length){
     const v=st.sawn.reduce((a,r)=>a+r.v,0); grand+=v;
     table(t("sawn"),
-      [{h:"№",x:L,a:"left"},{h:t("thk")+"×"+t("wid")+", "+t("mm"),x:85},{h:t("len")+", "+t("m"),x:120},{h:t("qty"),x:150},{h:"м³",x:R}],
-      st.sawn.map((r,i)=>[i+1, fmtN(r.t)+"×"+fmtN(r.w), fmtN(r.L), r.n, f3(r.v)]),
+      p>0 ? [{h:"№",x:L,a:"left"},{h:t("twS")+", "+t("mm"),x:58},{h:t("lS")+", "+t("m"),x:82},{h:t("qty"),x:103},{h:"м³",x:128},{h:t("perPc")+", "+cfg.cur,x:162},{h:t("money")+", "+cfg.cur,x:R}]
+          : [{h:"№",x:L,a:"left"},{h:t("thk")+"×"+t("wid")+", "+t("mm"),x:85},{h:t("len")+", "+t("m"),x:120},{h:t("qty"),x:150},{h:"м³",x:R}],
+      st.sawn.map((r,i)=>{ const a=[i+1, fmtN(r.t)+"×"+fmtN(r.w), fmtN(r.L), r.n, f3(r.v)]; if(p>0) a.push(fmtMoney(eachAmt(r)), fmtMoney(rowAmt(r))); return a; }),
       [`${t("total")}: ${st.sawn.reduce((a,r)=>a+r.n,0)} ${t("pcs")}`, `${f3(v)} м³`]);
   }
   if(y>BOT-20) newPage();
   if(st.logs.length && st.sawn.length){ F("bold",11); doc.text(t("total")+":", L, y); doc.text(f3(grand)+" м³", R, y, {align:"right"}); y+=7; }
   if(p>0){
     doc.setFillColor(238,244,239); doc.rect(L,y-5,R-L,10,"F");
-    F("normal",10); doc.text(`${f3(grand)} м³ × ${fmtN(cfg.price)} ${cfg.cur}`, L+3, y+1.5);
-    F("bold",13); doc.text(`${fmtMoney(Math.round(grand*10000)/10000*p)} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
+    F("normal",10); doc.text(`${t("money")} · ${f3(grand)} м³ · ${fmtN(cfg.price)} ${cfg.cur}${t("perM3")}`, L+3, y+1.5);
+    F("bold",13); doc.text(`${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
   }
   if(st.logs.some(r=>r.src==="formula")){ F("normal",8); doc.setTextColor(120); doc.text("* "+t("outOfTable"), L, y); }
   const n=doc.getNumberOfPages();
