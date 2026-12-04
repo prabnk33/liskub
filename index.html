@@ -129,6 +129,8 @@ pre.report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;back
 .estrow{display:flex;gap:8px}.estrow label.inp{flex:1;min-width:0}
 .estrow label.inp span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 label.inp select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.info{color:#8a5a12;font-size:13px;line-height:1.4;margin-top:6px}
+.spt{font-size:10px;color:var(--muted);display:block}
 .warn{color:var(--danger);font-size:13px;line-height:1.4;margin-top:6px;font-weight:600}
 label.inp input.bad{border-color:var(--danger);background:#fbeeeb}
 .estout{margin-top:14px;background:#f2f7f3;border-radius:12px;padding:12px}
@@ -584,7 +586,7 @@ const S = {
   needBoth:"Введіть обидва значення",storeWarn:"Списки зберігаються лише на цьому телефоні.",
   hintOdd:"Інтерполяція дає 25 см × 3 м = 0.171 м³ (як Timberlog). «До парного» рахує 25 см як 26 см.",
   testNote:"Тестова версія. Помітили помилку в розрахунку — надішліть скріншот.",
-  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³",each:"по",perPc:"Ціна за шт",twS:"Т×Ш",lS:"Д",estTitle:"Оцінка виходу",fromPurchase:"з покупки (змінити — кнопка породи вгорі)",estPart:"Деталь",kerf:"Пропил",quality:"Якість",species:"Порода",dry:"Сухий",raw:"Сирий",shrink:"Усушка",shrinkW:"Усушка",water:"вода",dust:"Тирса",offcuts:"Горбиль / дрібні обрізки",keep:"Обрізки ≥15 см",kg:"кг",goodParts:"Добрих деталей",ofPossible:"з можливих",sawBoards:"пиляти дошки по",logAcc:"оцінка ±15%",estNeed:"Введіть розмір деталі: товщину, ширину і довжину.",estZero:"Деталь не вміщується: після усушки і пропилу дошка менша за деталь.",afterShrink:", після усушки",warnL:"Довжина деталі {p} мм більша за найдовший матеріал ({m} мм).",warnT:"Товщина деталі {p} мм більша за найтовщу дошку ({m} мм{s}).",warnW:"Ширина деталі {p} мм більша за найширшу дошку ({m} мм{s}).",warnX:"Переріз деталі {p} мм не вміщується в жодну дошку.",warnD:"Деталь не вміщується в жодну колоду (найбільший діаметр {m} см).",warnSome:"{n} з {m} рядків замалі для цієї деталі — з них деталей не буде.",estNote:"Максимум, що вміщується в дошку, з урахуванням пропилу. Сучки не враховано — їх враховує «Якість». Обрізки ≥15 см — шматки від 15 см завдовжки і від 10 мм завтовшки, придатні для інших деталей."},
+  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³",each:"по",perPc:"Ціна за шт",twS:"Т×Ш",lS:"Д",estTitle:"Оцінка виходу",whichSp:"Для якої породи рахувати?",onlySp:"рахується лише ця порода",usedRows:"Використано",of:"з",rowsW:"рядків",notUsed:"Не використано",otherSp:"Інша порода",notCounted:"не враховано",ofUsed:"від",ofM3:"м³ із",whyShort:"коротша за деталь",whyThin:"тонша за деталь",whyNarrow:"вужча за деталь",whySmallLog:"замала колода для деталі",saveCalc:"Зберегти",pdfBtn:"Поділитися PDF",calcSaved:"Розрахунок збережено — він буде у звіті і PDF",savedCalcs:"Збережені розрахунки",spHint:"Нові рядки отримають цю породу. Уже введені рядки не зміняться.",fromPurchase:"з покупки (змінити — кнопка породи вгорі)",estPart:"Деталь",kerf:"Пропил",quality:"Якість",species:"Порода",dry:"Сухий",raw:"Сирий",shrink:"Усушка",shrinkW:"Усушка",water:"вода",dust:"Тирса",offcuts:"Горбиль / дрібні обрізки",keep:"Обрізки від 15 см",kg:"кг",goodParts:"Добрих деталей",ofPossible:"з можливих",sawBoards:"пиляти дошки по",logAcc:"оцінка ±15%",estNeed:"Введіть розмір деталі: товщину, ширину і довжину.",estZero:"Деталь не вміщується: після усушки і пропилу дошка менша за деталь.",afterShrink:", після усушки",warnL:"Довжина деталі {p} мм більша за найдовший матеріал ({m} мм).",warnT:"Товщина деталі {p} мм більша за найтовщу дошку ({m} мм{s}).",warnW:"Ширина деталі {p} мм більша за найширшу дошку ({m} мм{s}).",warnX:"Переріз деталі {p} мм не вміщується в жодну дошку.",warnD:"Деталь не вміщується в жодну колоду (найбільший діаметр {m} см).",warnSome:"{n} з {m} рядків замалі для цієї деталі — з них деталей не буде.",estNote:"Максимум, що вміщується в дошку, з урахуванням пропилу. Сучки не враховано — їх враховує «Якість». Обрізки від 15 см — шматки від 15 см завдовжки і від 10 мм завтовшки, придатні для інших деталей."},
  en:{logs:"Logs",sawn:"Lumber",len:"Length",dia:"Diameter",thk:"Thick",wid:"Width",qty:"Pcs",m:"m",cm:"cm",mm:"mm",pcs:"pcs",
   vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.\nNumbers stay — change only what is different.",
   emptySawn:"Enter thickness, width, length and pieces, tap +.",
@@ -599,7 +601,7 @@ const S = {
   needBoth:"Enter both values",storeWarn:"Lists are stored on this phone only.",
   hintOdd:"Interpolate gives 25 cm × 3 m = 0.171 m³ (same as Timberlog). Round up treats 25 cm as 26 cm.",
   testNote:"Test version. If a number looks wrong, send a screenshot.",
-  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³",each:"each",perPc:"Per piece",twS:"T×W",lS:"L",estTitle:"Yield estimate",fromPurchase:"from the purchase (change it with the species button at the top)",estPart:"Part",kerf:"Saw kerf",quality:"Quality",species:"Species",dry:"Dry",raw:"Raw",shrink:"Shrink",shrinkW:"Drying shrink",water:"water",dust:"Sawdust",offcuts:"Slabs / small offcuts",keep:"Offcuts ≥15 cm",kg:"kg",goodParts:"Good parts",ofPossible:"of possible",sawBoards:"saw boards at",logAcc:"estimate ±15%",estNeed:"Enter the part size: thickness, width and length.",estZero:"The part doesn't fit: after shrink and kerf the board is smaller than the part.",afterShrink:", after shrink",warnL:"Part length {p} mm is longer than the longest material ({m} mm).",warnT:"Part thickness {p} mm is more than the thickest board ({m} mm{s}).",warnW:"Part width {p} mm is more than the widest board ({m} mm{s}).",warnX:"Part section {p} mm doesn't fit any board.",warnD:"The part doesn't fit any log (largest diameter {m} cm).",warnSome:"{n} of {m} rows are too small for this part — they give no parts.",estNote:"The most parts that fit in each board, counting saw kerf. Knots are not counted — set them with Quality. Offcuts ≥15 cm are pieces at least 15 cm long and 10 mm thick, usable for other parts."}
+  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³",each:"each",perPc:"Per piece",twS:"T×W",lS:"L",estTitle:"Yield estimate",whichSp:"Which species to calculate?",onlySp:"only this species is counted",usedRows:"Used",of:"of",rowsW:"rows",notUsed:"Not used",otherSp:"Other species",notCounted:"not counted",ofUsed:"of",ofM3:"m³ of",whyShort:"shorter than the part",whyThin:"thinner than the part",whyNarrow:"narrower than the part",whySmallLog:"log too small for the part",saveCalc:"Save",pdfBtn:"Share PDF",calcSaved:"Calculation saved — it will be in the report and PDF",savedCalcs:"Saved calculations",spHint:"New rows get this species. Rows already entered keep theirs.",fromPurchase:"from the purchase (change it with the species button at the top)",estPart:"Part",kerf:"Saw kerf",quality:"Quality",species:"Species",dry:"Dry",raw:"Raw",shrink:"Shrink",shrinkW:"Drying shrink",water:"water",dust:"Sawdust",offcuts:"Slabs / small offcuts",keep:"Offcuts 15 cm+",kg:"kg",goodParts:"Good parts",ofPossible:"of possible",sawBoards:"saw boards at",logAcc:"estimate ±15%",estNeed:"Enter the part size: thickness, width and length.",estZero:"The part doesn't fit: after shrink and kerf the board is smaller than the part.",afterShrink:", after shrink",warnL:"Part length {p} mm is longer than the longest material ({m} mm).",warnT:"Part thickness {p} mm is more than the thickest board ({m} mm{s}).",warnW:"Part width {p} mm is more than the widest board ({m} mm{s}).",warnX:"Part section {p} mm doesn't fit any board.",warnD:"The part doesn't fit any log (largest diameter {m} cm).",warnSome:"{n} of {m} rows are too small for this part — they give no parts.",estNote:"The most parts that fit in each board, counting saw kerf. Knots are not counted — set them with Quality. Offcuts 15 cm+ are pieces at least 15 cm long and 10 mm thick, usable for other parts."}
 };
 // ---------- storage ----------
 const store = {
@@ -692,18 +694,19 @@ function renderList(){
   const el=$("list");
   const rows = mode==="logs" ? st.logs : st.sawn;
   const hasP = num(cfg.price)>0;
+  const mixed = speciesIn().length>1;
   const mh = hasP ? `<th>${cfg.cur}</th>` : "";
   const mc = r => hasP ? `<td class="amt">${fmtMoney(rowAmt(r))}${mode==="sawn"&&r.n>1?`<div class="each">${t("each")} ${fmtMoney(eachAmt(r))}</div>`:""}</td>` : "";
   el.classList.toggle("withp", hasP);
   if(!rows.length){ el.innerHTML=`<div class="empty">${(mode==="logs"?t("empty"):t("emptySawn")).replace("\n","<br>")}<br><br><span style="font-size:12px">${t("testNote")}</span></div>`; }
   else if(mode==="logs"){
     el.innerHTML=`<table><thead><tr><th>#</th><th>${t("len")}, ${t("m")}</th><th>${t("dia")}, ${t("cm")}</th><th>${t("vol")}, м³</th>${mh}</tr></thead><tbody>`+
-      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.L)}</td><td>${fmtN(r.D)}</td><td>${f3(r.v)}${r.src==="formula"?"*":""}</td>${mc(r)}</tr>`).reverse().join("")+
+      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.${mixed?`<span class="spt">${specName(rowSp(r))}</span>`:""}</td><td>${fmtN(r.L)}</td><td>${fmtN(r.D)}</td><td>${f3(r.v)}${r.src==="formula"?"*":""}</td>${mc(r)}</tr>`).reverse().join("")+
       `</tbody></table>`;
   } else {
     el.innerHTML=(hasP ? `<table><thead><tr><th>#</th><th>${t("twS")}, ${t("mm")}</th><th>${t("lS")}, ${t("m")}</th><th>${t("pcs")}</th><th>м³</th>${mh}</tr></thead><tbody>`
       : `<table><thead><tr><th>#</th><th>${t("thk")}×${t("wid")}, ${t("mm")}</th><th>${t("len")}, ${t("m")}</th><th>${t("qty")}</th><th>м³</th></tr></thead><tbody>`)+
-      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.</td><td>${fmtN(r.t)}×${fmtN(r.w)}</td><td>${fmtN(r.L)}</td><td>${r.n}</td><td>${f3(r.v)}</td>${mc(r)}</tr>`).reverse().join("")+
+      rows.map((r,i)=>`<tr class="row${i===rows.length-1?" last":""}" data-i="${i}"><td>${i+1}.${mixed?`<span class="spt">${specName(rowSp(r))}</span>`:""}</td><td>${fmtN(r.t)}×${fmtN(r.w)}</td><td>${fmtN(r.L)}</td><td>${r.n}</td><td>${f3(r.v)}</td>${mc(r)}</tr>`).reverse().join("")+
       `</tbody></table>`;
   }
   el.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>openRow(+tr.dataset.i));
@@ -761,12 +764,12 @@ function add(){
     if(!(L>0)){ s.f="L"; renderEntry(); toast(t("needBoth")); return; }
     if(!(D>0)){ s.f="D"; renderEntry(); toast(t("needBoth")); return; }
     const o=logVol(L,D);
-    st.logs.push({L,D,v:o.v,src:o.src});
+    st.logs.push({L,D,v:o.v,src:o.src,sp:curSp()});
     s.f="D"; s.sel=true;
   } else {
     const s=inp.sawn, a=num(s.t), b=num(s.w), L=num(s.L), n=Math.max(1,Math.round(num(s.n)||1));
     if(!(a>0&&b>0&&L>0)){ toast(t("needBoth")); return; }
-    st.sawn.push({t:a,w:b,L,n,v:sawnVol(a,b,L,n)});
+    st.sawn.push({t:a,w:b,L,n,v:sawnVol(a,b,L,n),sp:curSp()});
     s.f="n"; s.sel=true;
   }
   if(navigator.vibrate) try{navigator.vibrate(10)}catch(e){}
@@ -819,7 +822,7 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 1.5 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 1.6 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
@@ -860,7 +863,7 @@ $("bLists").onclick=()=>{
    <div class="hint">${t("storeWarn")}</div>`;
   const sync=()=>{ st.name=$("iName").value; st.client=$("iClient").value; st.notes=$("iNotes").value; persist(); renderChrome(); };
   ["iName","iClient","iNotes"].forEach(id=>$(id).oninput=sync);
-  $("iSp").onchange=()=>{ st.species=cfg.species=$("iSp").value; persist(); renderChrome(); };
+  $("iSp").onchange=()=>{ stampSp(); st.species=cfg.species=$("iSp").value; persist(); renderChrome(); renderList(); };
   $("lSave").onclick=()=>{ sync(); const all=savedLists(); if(!st.id) st.id="l"+Date.now(); const copy=JSON.parse(JSON.stringify(st)); copy.saved=Date.now();
     const i=all.findIndex(x=>x.id===st.id); if(i>=0) all[i]=copy; else all.push(copy); store.set("lists",all); persist(); toast(t("saved")); $("bLists").onclick(); };
   $("lNew").onclick=()=>confirmBox(t("confirmNew"),()=>{ st=blank(); inp.logs.D=""; persist(); renderAll(); closeSheets(); });
@@ -873,21 +876,30 @@ $("bLists").onclick=()=>{
 const SPEC=[["pine","Сосна","Pine",800,510],["oak","Дуб","Oak",1000,740],["ash","Ясен","Ash",900,710],["beech","Бук","Beech",1000,720],["birch","Береза","Birch",900,670],["hornbeam","Граб","Hornbeam",1050,800]];
 const specOf = id => SPEC.find(s=>s[0]===id) || SPEC[0];
 const specName = id => { const s=specOf(id); return cfg.lang==="uk"?s[1]:s[2]; };
-const EST0 = {T:"",W:"",L:"",k:"4",q:"100",dry:"dry",sT:"4",sW:"6"};
-function estIn(){ if(!st.est) st.est=Object.assign({}, EST0, cfg.est||{}, {dry:(cfg.est&&cfg.est.dry)||"dry"}); return st.est; }
-function estimate(){
-  const e=estIn(), sp=specOf(st.species||cfg.species);
+const curSp = () => st.species||cfg.species||"pine";
+function stampSp(){ const c=curSp(); st.logs.concat(st.sawn).forEach(r=>{ if(!r.sp) r.sp=c; }); }
+const rowSp = r => r.sp || st.species || cfg.species || "pine";
+function speciesIn(){ const a=[]; st.logs.concat(st.sawn).forEach(r=>{ const s=rowSp(r); if(!a.includes(s)) a.push(s); }); return a; }
+const EST0 = {T:"",W:"",L:"",k:"4",q:"100",dry:"dry",sT:"4",sW:"6",sp:""};
+function estIn(){ if(!st.est) st.est=Object.assign({}, EST0, cfg.est||{}, {dry:(cfg.est&&cfg.est.dry)||"dry", sp:""}); return st.est; }
+function estSp(e){ const sps=speciesIn(); return sps.includes(e.sp) ? e.sp : (sps[0]||curSp()); }
+function estimate(e){
+  e = e || estIn();
+  const spId=estSp(e), sp=specOf(spId);
+  const logs=st.logs.filter(r=>rowSp(r)===spId), sawn=st.sawn.filter(r=>rowSp(r)===spId);
   const T=num(e.T), W=num(e.W), Lp=num(e.L), k=Math.max(0,num(e.k)||0);
   const q=Math.min(100,Math.max(0,isNaN(num(e.q))?100:num(e.q)));
   const sT=Math.min(30,Math.max(0,num(e.sT)||0))/100, sW=Math.min(30,Math.max(0,num(e.sW)||0))/100;
   const raw=e.dry==="raw", rawD=sp[3], dryD=sp[4];
-  const R={ok:false,hasLogs:st.logs.length>0,hasSawn:st.sawn.length>0,raw,q,sp:sp[0]};
+  const R={ok:false,e,hasLogs:logs.length>0,hasSawn:sawn.length>0,raw,q,sp:spId,mixed:speciesIn().length>1};
+  // material of other species (not used in this calculation)
+  R.other=speciesIn().filter(s=>s!==spId).map(s=>({sp:s,v:st.logs.concat(st.sawn).filter(r=>rowSp(r)===s).reduce((a,r)=>a+r.v,0)}));
   if(!(T>0&&W>0&&Lp>0) || (!R.hasLogs&&!R.hasSawn)) return R;
   const pv=T*W*Lp; // mm³ per part
-  let maxT=0,maxW=0,maxL=0,maxD=0,crossFit=false,zeroRows=0,zeroLogs=0;
-  let possible=0, V0=0, shrink=0, water=0, dustDry=0, offDry=0, dustRaw=0, offRaw=0, keepDry=0, keepCnt=0;
-  const KEEP_L=150, KEEP_X=10; // usable offcut: at least 15 cm long and 10 mm thick/wide
-  const E=1e-6;
+  const E=1e-6, KEEP_L=150, KEEP_X=10; // usable offcut: at least 15 cm long and 10 mm thick/wide
+  let maxT=0,maxW=0,maxL=0,maxD=0,crossFit=false;
+  const A={possible:0,V0:0,shrink:0,water:0,dustDry:0,offDry:0,dustRaw:0,offRaw:0,keepDry:0,keepCnt:0};
+  const unused=[]; let usedRows=0;
   // cut parts out of one dry board t×w×len (mm); n = boards
   function cutBoard(t,w,len,n,orient){
     let best=null;
@@ -899,26 +911,31 @@ function estimate(){
     const {cnt,a,b,c,pt,pw}=best;
     const ua=Math.min(t,a*(pt+k)), ub=Math.min(w,b*(pw+k)), uc=Math.min(len,c*(Lp+k));
     const used = cnt>0 ? ua*ub*uc : 0;
-    possible += cnt*n;
-    dustDry += (used - cnt*pv)*n;
+    A.possible += cnt*n;
+    A.dustDry += (used - cnt*pv)*n;
     const regs = cnt>0 ? [[t,w,len-uc],[t,w-ub,uc],[t-ua,ub,uc]] : [[t,w,len]];
     regs.forEach(([x,y,l])=>{ const v=x*y*l; if(!(v>0)) return;
-      if(l>=KEEP_L-E && x>=KEEP_X-E && y>=KEEP_X-E){ keepDry+=v*n; keepCnt+=n; } else offDry+=v*n; });
+      if(l>=KEEP_L-E && x>=KEEP_X-E && y>=KEEP_X-E){ A.keepDry+=v*n; A.keepCnt+=n; } else A.offDry+=v*n; });
     return cnt;
   }
   // lumber
-  st.sawn.forEach(r=>{
-    const t0=r.t, w0=r.w, len=r.L*1000, v0=t0*w0*len*r.n; V0+=v0;
+  sawn.forEach(r=>{
+    const save={...A};
+    const t0=r.t, w0=r.w, len=r.L*1000, v0=t0*w0*len*r.n; A.V0+=v0;
     const t=raw?t0*(1-sT):t0, w=raw?w0*(1-sW):w0, v1=t*w*len*r.n;
-    if(raw){ shrink+=v0-v1; water+=(v0*rawD-v1*dryD)/1e9; }
+    if(raw){ A.shrink+=v0-v1; A.water+=(v0*rawD-v1*dryD)/1e9; }
     maxT=Math.max(maxT,t); maxW=Math.max(maxW,w); maxL=Math.max(maxL,len);
-    if((T<=t+E&&W<=w+E)||(W<=t+E&&T<=w+E)) crossFit=true;
-    if(cutBoard(t,w,len,r.n,true)===0) zeroRows++;
+    const cross=(T<=t+E&&W<=w+E)||(W<=t+E&&T<=w+E); if(cross) crossFit=true;
+    if(cutBoard(t,w,len,r.n,true)===0){
+      Object.assign(A,save);
+      unused.push({d:`${fmtN(r.t)}×${fmtN(r.w)} ${t_("mm")} × ${fmtN(r.L)} ${t_("m")}`, n:r.n, v:r.v, why: len<Lp-E ? t_("whyShort") : (Math.min(t,w)<Math.min(T,W)-E ? t_("whyThin") : t_("whyNarrow"))});
+    } else usedRows++;
   });
   // logs: always raw; boards sawn thick enough to dry down to the part thickness
   const tb = T/(1-sT); R.boardT = Math.ceil(tb*2)/2;
-  st.logs.forEach(r=>{
-    const D=r.D*10, Rr=D/2, len=r.L*1000, v0=r.v*1e9; V0+=v0;
+  logs.forEach(r=>{
+    const save={...A};
+    const D=r.D*10, Rr=D/2, len=r.L*1000, v0=r.v*1e9; A.V0+=v0;
     maxL=Math.max(maxL,len); maxD=Math.max(maxD,D);
     const m=Math.floor((D+k)/(R.boardT+k)+E);
     let boards=0, ldust=0, lparts=0;
@@ -932,42 +949,60 @@ function estimate(){
         ldust += 2*k*R.boardT*len;
         const vb=R.boardT*bw*len; boards+=vb;
         const t=R.boardT*(1-sT), w=bw*(1-sW), v1=t*w*len;
-        shrink+=vb-v1; water+=(vb*rawD-v1*dryD)/1e9;
+        A.shrink+=vb-v1; A.water+=(vb*rawD-v1*dryD)/1e9;
         lparts+=cutBoard(t,w,len,1,false);
       }
     }
-    if(lparts===0) zeroLogs++;
     ldust=Math.min(ldust, Math.max(0,v0-boards));
-    dustRaw+=ldust; offRaw+=Math.max(0,v0-boards-ldust);
+    A.dustRaw+=ldust; A.offRaw+=Math.max(0,v0-boards-ldust);
+    if(lparts===0){ Object.assign(A,save);
+      unused.push({d:`Ø${fmtN(r.D)} ${t_("cm")} × ${fmtN(r.L)} ${t_("m")}`, n:1, v:r.v, why: len<Lp-E ? t_("whyShort") : t_("whySmallLog")});
+    } else usedRows++;
   });
-  const good=Math.floor(possible*q/100+E);
-  const W_=[], sfx=raw?t("afterShrink"):"", mm=v=>fmtN(Math.round(v*10)/10);
-  if(Lp>maxL+E) W_.push({f:"L",m:t("warnL").replace("{p}",mm(Lp)).replace("{m}",mm(maxL))});
-  if(st.sawn.length && !crossFit){
-    if(T>maxT+E && !(W<=maxT+E && T<=maxW+E)) W_.push({f:"T",m:t("warnT").replace("{p}",mm(T)).replace("{m}",mm(maxT)).replace("{s}",sfx)});
-    if(W>maxW+E && !(T<=maxW+E && W<=maxT+E)) W_.push({f:"W",m:t("warnW").replace("{p}",mm(W)).replace("{m}",mm(maxW)).replace("{s}",sfx)});
-    if(!W_.some(w=>w.f==="T"||w.f==="W")) W_.push({f:"T",m:t("warnX").replace("{p}",mm(T)+"×"+mm(W))});
+  const good=Math.floor(A.possible*q/100+E);
+  const W_=[], sfx=raw?t_("afterShrink"):"", mm=v=>fmtN(Math.round(v*10)/10);
+  if(A.possible===0){
+    if(Lp>maxL+E) W_.push({f:"L",m:t_("warnL").replace("{p}",mm(Lp)).replace("{m}",mm(maxL))});
+    if(sawn.length && !crossFit){
+      if(T>maxT+E && !(W<=maxT+E && T<=maxW+E)) W_.push({f:"T",m:t_("warnT").replace("{p}",mm(T)).replace("{m}",mm(maxT)).replace("{s}",sfx)});
+      if(W>maxW+E && !(T<=maxW+E && W<=maxT+E)) W_.push({f:"W",m:t_("warnW").replace("{p}",mm(W)).replace("{m}",mm(maxW)).replace("{s}",sfx)});
+      if(!W_.some(w=>w.f==="T"||w.f==="W")) W_.push({f:"T",m:t_("warnX").replace("{p}",mm(T)+"×"+mm(W))});
+    }
+    if(logs.length && !(Lp>maxL+E)) W_.push({f:"T",m:t_("warnD").replace("{m}",fmtN(maxD/10))});
   }
-  if(st.logs.length && zeroLogs===st.logs.length && !(Lp>maxL+E)) W_.push({f:"T",m:t("warnD").replace("{m}",fmtN(maxD/10))});
-  const zr=zeroRows+zeroLogs, nr=st.sawn.length+st.logs.length;
-  if(possible>0 && zr>0) W_.push({f:"",m:t("warnSome").replace("{n}",zr).replace("{m}",nr)});
   R.warn=W_;
-  offDry += (possible-good)*pv;
+  // group unused rows with the same size
+  const g={}; unused.forEach(u=>{ const key=u.d+"|"+u.why; if(!g[key]) g[key]={d:u.d,why:u.why,n:0,v:0}; g[key].n+=u.n; g[key].v+=u.v; });
+  R.unused=Object.values(g); R.unusedV=unused.reduce((a,u)=>a+u.v,0); R.usedRows=usedRows; R.allRows=sawn.length+logs.length;
+  A.offDry += (A.possible-good)*pv;
   const m3=x=>x/1e9;
-  Object.assign(R,{ok:true,possible,good,goodVol:m3(good*pv),V0:m3(V0),pct:V0>0?good*pv/V0*100:0,
-    shrink:m3(shrink),water,dust:m3(dustDry+dustRaw),dustKg:m3(dustDry)*dryD+m3(dustRaw)*rawD,
-    off:m3(offDry+offRaw),offKg:m3(offDry)*dryD+m3(offRaw)*rawD, keep:m3(keepDry),keepKg:m3(keepDry)*dryD,keepCnt, T,W,Lp,k});
+  Object.assign(R,{ok:true,possible:A.possible,good,goodVol:m3(good*pv),V0:m3(A.V0),pct:A.V0>0?good*pv/A.V0*100:0,
+    shrink:m3(A.shrink),water:A.water,dust:m3(A.dustDry+A.dustRaw),dustKg:m3(A.dustDry)*dryD+m3(A.dustRaw)*rawD,
+    off:m3(A.offDry+A.offRaw),offKg:m3(A.offDry)*dryD+m3(A.offRaw)*rawD, keep:m3(A.keepDry),keepKg:m3(A.keepDry)*dryD,keepCnt:A.keepCnt, T,W,Lp,k});
   return R;
 }
+const t_ = k => t(k);
 const kg = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
 const int = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
+const pcsShort = n => `${n} ${t("pcs")}`;
+function usageLines(R){
+  const out=[];
+  if(R.mixed) out.push(`${t("species")}: ${specName(R.sp)} — ${t("onlySp")}`);
+  if(R.unused.length && R.possible>0){
+    out.push(`${t("usedRows")}: ${R.usedRows} ${t("of")} ${R.allRows} ${t("rowsW")} (${f3(R.V0)} м³)`);
+    R.unused.forEach(u=>out.push(`${t("notUsed")}: ${u.d} (${pcsShort(u.n)}, ${f3(u.v)} м³) — ${u.why}`));
+  }
+  R.other.forEach(o=>out.push(`${t("otherSp")}: ${specName(o.sp)} ${f3(o.v)} м³ — ${t("notCounted")}`));
+  return out;
+}
 function estLines(R){
   if(!R.ok) return [];
-  const e=estIn(), out=[];
+  const e=R.e, out=[];
   out.push(`${t("estPart")}: ${fmtN(e.T)}×${fmtN(e.W)}×${fmtN(e.L)} ${t("mm")} · ${t("kerf")} ${fmtN(e.k)} ${t("mm")} · ${t("quality")} ${fmtN(R.q)}%`);
   out.push(`${t("species")}: ${specName(R.sp)}${R.hasSawn?` · ${t("sawn")}: ${R.raw?t("raw"):t("dry")}`:""}`);
-  out.push(`${t("goodParts")}: ≈ ${int(R.good)} ${t("pcs")} (${f3(R.goodVol)} м³, ${Math.round(R.pct)}%)`);
+  out.push(`${t("goodParts")}: ≈ ${int(R.good)} ${t("pcs")} (${f3(R.goodVol)} м³, ${Math.round(R.pct)}% ${t("ofUsed")} ${f3(R.V0)} м³)`);
   (R.warn||[]).forEach(w=>out.push("⚠ "+w.m));
+  usageLines(R).filter(l=>!l.startsWith(t("species")+":")).forEach(l=>out.push(l));
   if(R.q<100&&R.possible>0) out.push(`${t("ofPossible")} ${int(R.possible)} ${t("pcs")}`);
   if(R.hasLogs) out.push(`${t("logs")}: ${t("sawBoards")} ${fmtN(R.boardT)} ${t("mm")} · ${t("logAcc")}`);
   if(R.shrink>0) out.push(`${t("shrinkW")}: ${f3(R.shrink)} м³ · ${t("water")} ${kg(R.water)} ${t("kg")}`);
@@ -984,14 +1019,39 @@ function estRows(R){
   rows.push([t("offcuts"), f3(R.off), kg(R.offKg)]);
   return rows;
 }
+// saved calculations (inputs only; recalculated from the current list)
+const calcKey = e => JSON.stringify([e.T,e.W,e.L,e.k,e.q,e.dry,e.sT,e.sW,estSp(e)]);
+function calcs(){ return st.calcs || (st.calcs=[]); }
+function saveCalc(silent){
+  const e=estIn(); if(!estimate(e).ok){ if(!silent) toast(t("estNeed")); return false; }
+  const c=Object.assign({}, e, {sp:estSp(e)});
+  if(!calcs().some(x=>calcKey(x)===calcKey(c))){ calcs().push(c); persist(); if(!silent) toast(t("calcSaved")); }
+  else if(!silent) toast(t("calcSaved"));
+  return true;
+}
+function reportCalcs(){ // what goes into the report / PDF
+  const L=calcs().map(c=>estimate(c)).filter(R=>R.ok);
+  if(L.length) return L;
+  return (st.est && estimate().ok) ? [estimate()] : [];
+}
+function renderCalcList(){
+  const el=$("calcList"); if(!el) return;
+  const L=calcs();
+  el.innerHTML = L.length ? `<h3>${t("savedCalcs")}</h3><div class="saved">`+L.map((c,i)=>{ const R=estimate(c);
+    return `<div class="it"><div class="nm" data-load="${i}"><b>${i+1}. ${fmtN(c.T)}×${fmtN(c.W)}×${fmtN(c.L)} ${t("mm")}</b><span>${specName(estSp(c))} · ≈ ${R.ok?int(R.good):0} ${t("pcs")} · ${R.ok?Math.round(R.pct):0}%</span></div><button data-cdel="${i}" style="color:var(--danger)">✕</button></div>`; }).join("")+`</div>` : "";
+  el.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{ calcs().splice(+b.dataset.cdel,1); persist(); renderCalcList(); toast(t("deleted")); });
+  el.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>{ const c=calcs()[+b.dataset.load]; Object.assign(estIn(), c); persist(); openEst(); });
+}
 function renderEstOut(){
   const R=estimate(), el=$("estOut"); if(!el) return;
   [["eT","T"],["eW","W"],["eL","L"]].forEach(([id,f])=>{ const x=$(id); if(x) x.classList.toggle("bad", !!(R.warn&&R.warn.some(w=>w.f===f))); });
   if(!R.hasLogs && !R.hasSawn){ el.innerHTML=`<div class="hint">${t("nothing")}</div>`; return; }
   if(!R.ok){ el.innerHTML=`<div class="hint" style="font-size:14px">${t("estNeed")}</div>`; return; }
+  const info=usageLines(R).filter(l=>!l.startsWith(t("species")+":"));
   el.innerHTML=`<div class="estbig"><div><div class="n">≈ ${int(R.good)} <small>${t("pcs")}</small></div><div class="t">${t("goodParts")}</div></div>
-     <div style="text-align:right"><div class="n">${Math.round(R.pct)}<small>%</small></div><div class="t">${f3(R.goodVol)} м³</div></div></div>
+     <div style="text-align:right"><div class="n">${Math.round(R.pct)}<small>%</small></div><div class="t">${f3(R.goodVol)} ${t("ofM3")} ${f3(R.V0)} м³</div></div></div>
    ${R.warn.length?R.warn.map(w=>`<div class="warn">⚠ ${w.m}</div>`).join(""):(R.possible===0?`<div class="warn">⚠ ${t("estZero")}</div>`:"")}
+   ${info.map(l=>`<div class="info">${esc(l)}</div>`).join("")}
    ${R.q<100&&R.possible>0?`<div class="hint">${t("ofPossible")} ${int(R.possible)} ${t("pcs")} (${fmtN(R.q)}%)</div>`:""}
    ${R.hasLogs?`<div class="hint">${t("logs")}: ${t("sawBoards")} <b>${fmtN(R.boardT)} ${t("mm")}</b> · ${t("logAcc")}</div>`:""}
    <table class="esttab"><thead><tr><th></th><th>м³</th><th>${t("kg")}</th></tr></thead><tbody>`+
@@ -1000,37 +1060,44 @@ function renderEstOut(){
 }
 function openEst(){
   if(!st.logs.length && !st.sawn.length){ toast(t("nothing")); return; }
-  const e=estIn(), el=$("shEst"); const cur=st.species||cfg.species||"pine";
+  const e=estIn(), el=$("shEst"), sps=speciesIn(), spSel=estSp(e);
+  const hasLogs=st.logs.some(r=>rowSp(r)===spSel), hasSawn=st.sawn.some(r=>rowSp(r)===spSel);
   const box=(id,lab,val,ph)=>`<label class="inp"><span>${lab}</span><input id="${id}" inputmode="decimal" placeholder="${ph||""}" value="${fmtN(val)}"></label>`;
   el.innerHTML=`<div class="grip"></div><h2>${t("estTitle")}</h2>
+   ${sps.length>1?`<h3>${t("whichSp")}</h3>${seg("esp",sps.map(s=>[s,specName(s)]),spSel)}`:""}
    <h3>${t("estPart")}, ${t("mm")}</h3>
    <div class="estrow">${box("eT",t("thk"),e.T,"25")}${box("eW",t("wid"),e.W,"50")}${box("eL",t("len"),e.L,"400")}</div>
    <div class="estrow">${box("eK",t("kerf")+", "+t("mm"),e.k)}${box("eQ",t("quality")+", %",e.q)}</div>
-   <div class="hint" style="font-size:14px;margin-top:12px">${t("species")}: <b>${specName(cur)}</b> · ${t("fromPurchase")}</div>
-   ${st.sawn.length?`<h3>${t("sawn")}</h3>${seg("edry",[["dry",t("dry")],["raw",t("raw")]],e.dry)}`:""}
-   <div id="eShr" class="estrow" style="${(e.dry==="raw"||st.logs.length)?"":"display:none"}">${box("eST",t("shrink")+" "+t("thk").toLowerCase()+", %",e.sT)}${box("eSW",t("shrink")+" "+t("wid").toLowerCase()+", %",e.sW)}</div>
+   ${sps.length>1?"":`<div class="hint" style="font-size:14px;margin-top:12px">${t("species")}: <b>${specName(spSel)}</b> · ${t("fromPurchase")}</div>`}
+   ${hasSawn?`<h3>${t("sawn")}</h3>${seg("edry",[["dry",t("dry")],["raw",t("raw")]],e.dry)}`:""}
+   <div id="eShr" class="estrow" style="${(e.dry==="raw"&&hasSawn||hasLogs)?"":"display:none"}">${box("eST",t("shrink")+" "+t("thk").toLowerCase()+", %",e.sT)}${box("eSW",t("shrink")+" "+t("wid").toLowerCase()+", %",e.sW)}</div>
    <div class="estout" id="estOut"></div>
-   <button class="btn" id="eDone">${t("done")}</button>`;
+   <div class="btnrow"><button class="btn" id="eSave">${t("saveCalc")}</button><button class="btn" id="ePdf">${t("pdfBtn")}</button></div>
+   <div id="calcList"></div>
+   <button class="btn ghost" id="eDone">${t("done")}</button>`;
   const map={eT:"T",eW:"W",eL:"L",eK:"k",eQ:"q",eST:"sT",eSW:"sW"};
-  const save=()=>{ cfg.est=Object.assign({},estIn()); persist(); renderEstOut(); };
+  const save=()=>{ const c=Object.assign({},estIn()); delete c.sp; cfg.est=c; persist(); renderEstOut(); };
   Object.keys(map).forEach(id=>{ const x=$(id); x.oninput=()=>{ estIn()[map[id]]=x.value.replace(/\s/g,"").replace(",","."); save(); }; x.onfocus=()=>{ try{x.select()}catch(_){} }; });
   el.querySelectorAll('[data-seg="edry"] button').forEach(b=>b.onclick=()=>{ estIn().dry=b.dataset.v;
     el.querySelectorAll('[data-seg="edry"] button').forEach(x=>x.classList.toggle("on",x===b));
-    $("eShr").style.display=(b.dataset.v==="raw"||st.logs.length)?"":"none"; save(); });
+    $("eShr").style.display=(b.dataset.v==="raw"||hasLogs)?"":"none"; save(); });
+  el.querySelectorAll('[data-seg="esp"] button').forEach(b=>b.onclick=()=>{ estIn().sp=b.dataset.v; persist(); openEst(); });
+  $("eSave").onclick=()=>{ if(saveCalc()) renderCalcList(); };
+  $("ePdf").onclick=()=>{ if(estimate().ok) saveCalc(true); sharePdf(); };
   $("eDone").onclick=closeSheets;
-  renderEstOut(); openSheet("shEst");
+  renderEstOut(); renderCalcList();
+  if(!el.classList.contains("on")) openSheet("shEst");
   if(!e.T) setTimeout(()=>{ try{$("eT").focus()}catch(_){} },250);
 }
 $("bEst").onclick=openEst;
 function openSp(){
-  const el=$("shSp"), cur=st.species||cfg.species||"pine";
-  el.innerHTML=`<div class="grip"></div><h2>${t("species")}</h2><div class="spgrid">`+
+  const el=$("shSp"), cur=curSp();
+  el.innerHTML=`<div class="grip"></div><h2>${t("species")}</h2><div class="hint" style="margin:-6px 0 10px">${t("spHint")}</div><div class="spgrid">`+
     SPEC.map(s=>`<button class="btn${s[0]===cur?"":" ghost"}" data-sp="${s[0]}">${cfg.lang==="uk"?s[1]:s[2]}</button>`).join("")+`</div>`;
-  el.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ st.species=cfg.species=b.dataset.sp; persist(); renderChrome(); closeSheets(); });
+  el.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ stampSp(); st.species=cfg.species=b.dataset.sp; persist(); renderChrome(); renderList(); closeSheets(); });
   openSheet("shSp");
 }
 $("spChip").onclick=openSp;
-function estReady(){ return st.est && (st.logs.length||st.sawn.length) && estimate().ok; }
 
 function reportText(){
   const d=new Date(), p=num(cfg.price);
@@ -1043,18 +1110,18 @@ function reportText(){
   if(st.logs.length){
     const v=st.logs.reduce((a,r)=>a+r.v,0); grand+=v;
     lines.push(""); lines.push("— "+t("logs")+" ("+(cfg.method==="cyl"?t("cyl"):t("gost"))+") —");
-    st.logs.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.L)} ${t("m")} × ${fmtN(r.D)} ${t("cm")} = ${f3(r.v)} м³${r.src==="formula"?" *":""}${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}`:""}`));
+    st.logs.forEach((r,i)=>lines.push(`${i+1}. ${speciesIn().length>1?specName(rowSp(r))+' ':''}${fmtN(r.L)} ${t("m")} × ${fmtN(r.D)} ${t("cm")} = ${f3(r.v)} м³${r.src==="formula"?" *":""}${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}`:""}`));
     lines.push(`${t("total")}: ${st.logs.length} ${t("pcs")}, ${f3(v)} м³`);
   }
   if(st.sawn.length){
     const v=st.sawn.reduce((a,r)=>a+r.v,0); grand+=v;
     lines.push(""); lines.push("— "+t("sawn")+" —");
-    st.sawn.forEach((r,i)=>lines.push(`${i+1}. ${fmtN(r.t)}×${fmtN(r.w)} ${t("mm")} × ${fmtN(r.L)} ${t("m")} × ${r.n} = ${f3(r.v)} м³${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}${r.n>1?` (${t("each")} ${fmtMoney(eachAmt(r))})`:""}`:""}`));
+    st.sawn.forEach((r,i)=>lines.push(`${i+1}. ${speciesIn().length>1?specName(rowSp(r))+' ':''}${fmtN(r.t)}×${fmtN(r.w)} ${t("mm")} × ${fmtN(r.L)} ${t("m")} × ${r.n} = ${f3(r.v)} м³${p>0?` · ${fmtMoney(rowAmt(r))} ${cfg.cur}${r.n>1?` (${t("each")} ${fmtMoney(eachAmt(r))})`:""}`:""}`));
     lines.push(`${t("total")}: ${st.sawn.reduce((a,r)=>a+r.n,0)} ${t("pcs")}, ${f3(v)} м³`);
   }
   if(st.logs.length && st.sawn.length) lines.push("", `${t("total")}: ${f3(grand)} м³`);
   if(p>0) lines.push(`${t("money")}: ${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur} (${fmtN(cfg.price)} ${cfg.cur}${t("perM3")})`);
-  if(estReady()){ lines.push("", "— "+t("estTitle")+" —"); estLines(estimate()).forEach(l=>lines.push(l)); }
+  reportCalcs().forEach((E,ci,all)=>{ lines.push("", "— "+t("estTitle")+(all.length>1?` ${ci+1}`:"")+" —"); estLines(E).forEach(l=>lines.push(l)); });
   if(st.logs.some(r=>r.src==="formula")) lines.push("* "+t("outOfTable"));
   return lines.join("\n");
 }
@@ -1118,7 +1185,7 @@ function buildPdf(){
     table(t("logs")+" — "+(cfg.method==="cyl"?t("cyl"):t("gost")),
       p>0 ? [{h:"№",x:L,a:"left"},{h:t("len")+", "+t("m"),x:70},{h:t("dia")+", "+t("cm"),x:110},{h:t("vol")+", м³",x:150},{h:t("money")+", "+cfg.cur,x:R}]
           : [{h:"№",x:L,a:"left"},{h:t("len")+", "+t("m"),x:85},{h:t("dia")+", "+t("cm"),x:140},{h:t("vol")+", м³",x:R}],
-      st.logs.map((r,i)=>{ const a=[i+1, fmtN(r.L), fmtN(r.D), f3(r.v)+(r.src==="formula"?"*":"")]; if(p>0) a.push(fmtMoney(rowAmt(r))); return a; }),
+      st.logs.map((r,i)=>{ const a=[(i+1)+(speciesIn().length>1?' '+specName(rowSp(r)):''), fmtN(r.L), fmtN(r.D), f3(r.v)+(r.src==="formula"?"*":"")]; if(p>0) a.push(fmtMoney(rowAmt(r))); return a; }),
       [`${t("total")}: ${st.logs.length} ${t("pcs")}`, `${f3(v)} м³`]);
   }
   if(st.sawn.length){
@@ -1126,7 +1193,7 @@ function buildPdf(){
     table(t("sawn"),
       p>0 ? [{h:"№",x:L,a:"left"},{h:t("twS")+", "+t("mm"),x:58},{h:t("lS")+", "+t("m"),x:82},{h:t("qty"),x:103},{h:"м³",x:128},{h:t("perPc")+", "+cfg.cur,x:162},{h:t("money")+", "+cfg.cur,x:R}]
           : [{h:"№",x:L,a:"left"},{h:t("thk")+"×"+t("wid")+", "+t("mm"),x:85},{h:t("len")+", "+t("m"),x:120},{h:t("qty"),x:150},{h:"м³",x:R}],
-      st.sawn.map((r,i)=>{ const a=[i+1, fmtN(r.t)+"×"+fmtN(r.w), fmtN(r.L), r.n, f3(r.v)]; if(p>0) a.push(fmtMoney(eachAmt(r)), fmtMoney(rowAmt(r))); return a; }),
+      st.sawn.map((r,i)=>{ const a=[(i+1)+(speciesIn().length>1?' '+specName(rowSp(r)):''), fmtN(r.t)+"×"+fmtN(r.w), fmtN(r.L), r.n, f3(r.v)]; if(p>0) a.push(fmtMoney(eachAmt(r)), fmtMoney(rowAmt(r))); return a; }),
       [`${t("total")}: ${st.sawn.reduce((a,r)=>a+r.n,0)} ${t("pcs")}`, `${f3(v)} м³`]);
   }
   if(y>BOT-20) newPage();
@@ -1136,22 +1203,25 @@ function buildPdf(){
     F("normal",10); doc.text(`${t("money")} · ${f3(grand)} м³ · ${fmtN(cfg.price)} ${cfg.cur}${t("perM3")}`, L+3, y+1.5);
     F("bold",13); doc.text(`${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
   }
-  if(estReady()){
-    const E=estimate(); const ls=estLines(E);
-    if(y>BOT-60) newPage();
-    F("bold",12); doc.setTextColor(...green); doc.text(t("estTitle"), L, y); y+=6; doc.setTextColor(30);
+  reportCalcs().forEach((E,ci,all)=>{
+    const ls=estLines(E);
+    if(y>BOT-70) newPage();
+    F("bold",12); doc.setTextColor(...green); doc.text(t("estTitle")+(all.length>1?` ${ci+1}`:""), L, y); y+=6; doc.setTextColor(30);
     F("normal",9.5); ls.slice(0,2).forEach(l=>{ doc.text(l, L, y); y+=5; });
     doc.setFillColor(238,244,239); doc.rect(L,y-4,R-L,10,"F");
     F("bold",12); doc.text(`${t("goodParts")}: ≈ ${int(E.good)} ${t("pcs")}`, L+3, y+2.5);
-    F("normal",10); doc.text(`${f3(E.goodVol)} м³ · ${Math.round(E.pct)}%`, R-3, y+2.5, {align:"right"}); y+=12;
+    F("normal",10); doc.text(`${f3(E.goodVol)} м³ · ${Math.round(E.pct)}% ${t("ofUsed")} ${f3(E.V0)} м³`, R-3, y+2.5, {align:"right"}); y+=12;
     F("normal",9.5);
-    if(E.q<100){ doc.text(`${t("ofPossible")} ${int(E.possible)} ${t("pcs")} (${fmtN(E.q)}%)`, L, y); y+=5; }
-    if(E.hasLogs){ doc.text(`${t("logs")}: ${t("sawBoards")} ${fmtN(E.boardT)} ${t("mm")} · ${t("logAcc")}`, L, y); y+=5; }
+    const extra=[...(E.warn||[]).map(w=>"(!) "+w.m), ...usageLines(E).filter(l=>!l.startsWith(t("species")+":"))];
+    if(E.q<100&&E.possible>0) extra.push(`${t("ofPossible")} ${int(E.possible)} ${t("pcs")} (${fmtN(E.q)}%)`);
+    if(E.hasLogs) extra.push(`${t("logs")}: ${t("sawBoards")} ${fmtN(E.boardT)} ${t("mm")} · ${t("logAcc")}`);
+    extra.forEach(l=>{ const sl=doc.splitTextToSize(l, R-L); if(y+5*sl.length>BOT) newPage(); doc.text(sl, L, y); y+=5*sl.length; });
+    if(y>BOT-30) newPage();
     y+=1; doc.setFillColor(235,231,221); doc.rect(L,y-4.3,R-L,6.4,"F"); F("bold",9);
     doc.text("м³", 130, y, {align:"right"}); doc.text(t("kg"), R, y, {align:"right"}); y+=6.4; F("normal",10);
     estRows(E).forEach(r=>{ doc.text(r[0], L, y); doc.text(r[1], 130, y, {align:"right"}); doc.text(r[2], R, y, {align:"right"}); y+=6; });
-    F("normal",8); doc.setTextColor(120); doc.text(doc.splitTextToSize(t("estNote"), R-L), L, y+1); doc.setTextColor(30); y+=10;
-  }
+    F("normal",8); doc.setTextColor(120); const nl=doc.splitTextToSize(t("estNote"), R-L); doc.text(nl, L, y+1); doc.setTextColor(30); y+=4*nl.length+6;
+  });
   if(st.logs.some(r=>r.src==="formula")){ F("normal",8); doc.setTextColor(120); doc.text("* "+t("outOfTable"), L, y); }
   const n=doc.getNumberOfPages();
   for(let i=1;i<=n;i++){ doc.setPage(i); F("normal",8); doc.setTextColor(140);
