@@ -26,11 +26,11 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;
   padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 header{background:var(--brand);color:#fff;padding:10px 14px 0}
-.toprow{display:flex;align-items:center;gap:8px}
+.toprow{display:flex;align-items:center;gap:4px}
 .logo{font-weight:800;font-size:19px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
 .logo svg{width:24px;height:24px}
 .spacer{flex:1}
-.ibtn{width:38px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.ibtn{width:37px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff}
 .ibtn:active{background:rgba(255,255,255,.15)}
 .ibtn svg{width:22px;height:22px}
 .tabs{display:flex;gap:4px;margin-top:8px}
@@ -123,6 +123,16 @@ pre.report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;back
 .toast{position:fixed;left:50%;bottom:calc(240px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b1f1c;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:.92}
 .rowmenu{display:flex;gap:8px;margin-top:4px}
+.estrow{display:flex;gap:8px}.estrow label.inp{flex:1;min-width:0}
+.estrow label.inp span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+label.inp select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.estout{margin-top:14px;background:#f2f7f3;border-radius:12px;padding:12px}
+.estbig{display:flex;justify-content:space-between;align-items:flex-end}
+.estbig .n{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.estbig .n small{font-size:15px;font-weight:600;color:var(--muted);margin-left:3px}
+.estbig .t{font-size:12px;color:var(--muted)}
+.esttab{margin-top:8px;background:transparent}.esttab th{background:transparent;position:static}
+.esttab td{font-size:14px;padding:6px 4px}.esttab td:first-child,.esttab th:first-child{width:46%;text-align:left;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -133,6 +143,7 @@ pre.report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;back
       <span>ЛісКуб</span>
     </div>
     <div class="spacer"></div>
+    <button class="ibtn" id="bEst" aria-label="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12"/></svg></button>
     <button class="ibtn" id="bShare" aria-label="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button>
     <button class="ibtn" id="bReport" aria-label="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></button>
     <button class="ibtn" id="bLists" aria-label="lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button>
@@ -169,6 +180,7 @@ pre.report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;back
 <div class="sheet" id="shRow"></div>
 <div class="sheet" id="shPrice"></div>
 <div class="sheet" id="shShare"></div>
+<div class="sheet" id="shEst"></div>
 <div class="toast" id="toast"></div>
 
 <script>/** @license
@@ -566,7 +578,7 @@ const S = {
   needBoth:"Введіть обидва значення",storeWarn:"Списки зберігаються лише на цьому телефоні.",
   hintOdd:"Інтерполяція дає 25 см × 3 м = 0.171 м³ (як Timberlog). «До парного» рахує 25 см як 26 см.",
   testNote:"Тестова версія. Помітили помилку в розрахунку — надішліть скріншот.",
-  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³",each:"по",perPc:"Ціна за шт",twS:"Т×Ш",lS:"Д"},
+  undo:"Скасовано останній рядок",clrNum:"Число стерто",clrAll:"Усі поля стерто",money:"Сума",perM3:"/м³",each:"по",perPc:"Ціна за шт",twS:"Т×Ш",lS:"Д",estTitle:"Оцінка виходу",estPart:"Деталь",kerf:"Пропил",quality:"Якість",species:"Порода",dry:"Сухий",raw:"Сирий",shrink:"Усушка",shrinkW:"Усушка",water:"вода",dust:"Тирса",offcuts:"Обрізки / горбиль",kg:"кг",goodParts:"Добрих деталей",ofPossible:"з можливих",sawBoards:"пиляти дошки по",logAcc:"оцінка ±15%",estNeed:"Введіть розмір деталі: товщину, ширину і довжину.",estZero:"Деталь не вміщується: після усушки і пропилу дошка менша за деталь.",estNote:"Максимум, що вміщується в дошку, з урахуванням пропилу. Сучки не враховано — їх враховує «Якість»."},
  en:{logs:"Logs",sawn:"Lumber",len:"Length",dia:"Diameter",thk:"Thick",wid:"Width",qty:"Pcs",m:"m",cm:"cm",mm:"mm",pcs:"pcs",
   vol:"Volume",sum:"total",newList:"New list",empty:"Enter length and diameter, tap +.\nNumbers stay — change only what is different.",
   emptySawn:"Enter thickness, width, length and pieces, tap +.",
@@ -581,7 +593,7 @@ const S = {
   needBoth:"Enter both values",storeWarn:"Lists are stored on this phone only.",
   hintOdd:"Interpolate gives 25 cm × 3 m = 0.171 m³ (same as Timberlog). Round up treats 25 cm as 26 cm.",
   testNote:"Test version. If a number looks wrong, send a screenshot.",
-  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³",each:"each",perPc:"Per piece",twS:"T×W",lS:"L"}
+  undo:"Last row removed",clrNum:"Number cleared",clrAll:"All fields cleared",money:"Amount",perM3:"/m³",each:"each",perPc:"Per piece",twS:"T×W",lS:"L",estTitle:"Yield estimate",estPart:"Part",kerf:"Saw kerf",quality:"Quality",species:"Species",dry:"Dry",raw:"Raw",shrink:"Shrink",shrinkW:"Drying shrink",water:"water",dust:"Sawdust",offcuts:"Offcuts / slabs",kg:"kg",goodParts:"Good parts",ofPossible:"of possible",sawBoards:"saw boards at",logAcc:"estimate ±15%",estNeed:"Enter the part size: thickness, width and length.",estZero:"The part doesn't fit: after shrink and kerf the board is smaller than the part.",estNote:"The most parts that fit in each board, counting saw kerf. Knots are not counted — set them with Quality."}
 };
 // ---------- storage ----------
 const store = {
@@ -590,7 +602,7 @@ const store = {
 };
 const cfg = Object.assign({lang:"uk",method:"gost",odd:"interp",price:"",cur:"грн"}, store.get("cfg",{}));
 let st = store.get("cur",null) || blank();
-function blank(){return {id:null,name:"",client:"",notes:"",logs:[],sawn:[],created:Date.now()}}
+function blank(){return {id:null,name:"",client:"",notes:"",species:cfg.species||"pine",logs:[],sawn:[],created:Date.now()}}
 let mode = store.get("mode","logs");
 const inp = {logs:{L:"",D:"",f:"L"}, sawn:{t:"",w:"",L:"",n:"1",f:"t"}};
 if(st.lastL) inp.logs.L = st.lastL;
@@ -800,7 +812,7 @@ $("bSettings").onclick=()=>{
    <h3>${t("currency")}</h3>${seg("cur",CURS,cfg.cur)}
    <h3>${t("lang")}</h3>${seg("lang",[["uk","Українська"],["en","English"]],cfg.lang)}
    <button class="btn" id="sDone">${t("done")}</button>
-   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 1.1 · ${t("storeWarn")}</div>`;
+   <div class="hint" style="text-align:center;margin-top:12px">ЛісКуб · тест 1.2 · ${t("storeWarn")}</div>`;
   el.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     cfg[sg.dataset.seg]=b.dataset.v; sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     recompute(); persist(); renderAll(); if(sg.dataset.seg==="lang") $("bSettings").onclick();
@@ -833,6 +845,7 @@ $("bLists").onclick=()=>{
   el.innerHTML=`<div class="grip"></div><h2>${t("lists")}</h2>
    <label class="inp">${t("listTitle")}<input id="iName" value="${esc(st.name)}"></label>
    <label class="inp">${t("client")}<input id="iClient" value="${esc(st.client)}"></label>
+   <label class="inp">${t("species")}<select id="iSp">${SPEC.map(s=>`<option value="${s[0]}"${s[0]===(st.species||cfg.species||"pine")?" selected":""}>${cfg.lang==="uk"?s[1]:s[2]}</option>`).join("")}</select></label>
    <label class="inp">${t("notes")}<textarea id="iNotes" rows="2">${esc(st.notes)}</textarea></label>
    <div class="btnrow"><button class="btn" id="lSave">${t("save")}</button><button class="btn ghost" id="lNew">${t("newL")}</button></div>
    <h3>${t("lists")}</h3>
@@ -840,6 +853,7 @@ $("bLists").onclick=()=>{
    <div class="hint">${t("storeWarn")}</div>`;
   const sync=()=>{ st.name=$("iName").value; st.client=$("iClient").value; st.notes=$("iNotes").value; persist(); renderChrome(); };
   ["iName","iClient","iNotes"].forEach(id=>$(id).oninput=sync);
+  $("iSp").onchange=()=>{ st.species=cfg.species=$("iSp").value; persist(); };
   $("lSave").onclick=()=>{ sync(); const all=savedLists(); if(!st.id) st.id="l"+Date.now(); const copy=JSON.parse(JSON.stringify(st)); copy.saved=Date.now();
     const i=all.findIndex(x=>x.id===st.id); if(i>=0) all[i]=copy; else all.push(copy); store.set("lists",all); persist(); toast(t("saved")); $("bLists").onclick(); };
   $("lNew").onclick=()=>confirmBox(t("confirmNew"),()=>{ st=blank(); inp.logs.D=""; persist(); renderAll(); closeSheets(); });
@@ -847,6 +861,138 @@ $("bLists").onclick=()=>{
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ store.set("lists",savedLists().filter(z=>z.id!==b.dataset.del)); toast(t("deleted")); $("bLists").onclick(); });
   openSheet("shLists");
 };
+
+// ---------- yield estimate ----------
+const SPEC=[["pine","Сосна","Pine",800,510],["oak","Дуб","Oak",1000,740],["ash","Ясен","Ash",900,710],["beech","Бук","Beech",1000,720],["birch","Береза","Birch",900,670],["hornbeam","Граб","Hornbeam",1050,800]];
+const specOf = id => SPEC.find(s=>s[0]===id) || SPEC[0];
+const specName = id => { const s=specOf(id); return cfg.lang==="uk"?s[1]:s[2]; };
+const EST0 = {T:"",W:"",L:"",k:"4",q:"100",dry:"dry",sT:"4",sW:"6"};
+function estIn(){ if(!st.est) st.est=Object.assign({}, EST0, cfg.est||{}, {dry:(cfg.est&&cfg.est.dry)||"dry"}); return st.est; }
+function estimate(){
+  const e=estIn(), sp=specOf(st.species||cfg.species);
+  const T=num(e.T), W=num(e.W), Lp=num(e.L), k=Math.max(0,num(e.k)||0);
+  const q=Math.min(100,Math.max(0,isNaN(num(e.q))?100:num(e.q)));
+  const sT=Math.min(30,Math.max(0,num(e.sT)||0))/100, sW=Math.min(30,Math.max(0,num(e.sW)||0))/100;
+  const raw=e.dry==="raw", rawD=sp[3], dryD=sp[4];
+  const R={ok:false,hasLogs:st.logs.length>0,hasSawn:st.sawn.length>0,raw,q,sp:sp[0]};
+  if(!(T>0&&W>0&&Lp>0) || (!R.hasLogs&&!R.hasSawn)) return R;
+  const pv=T*W*Lp; // mm³ per part
+  let possible=0, V0=0, shrink=0, water=0, dustDry=0, offDry=0, dustRaw=0, offRaw=0;
+  const E=1e-6;
+  // cut parts out of one dry board t×w×len (mm); n = boards
+  function cutBoard(t,w,len,n,orient){
+    let best=null;
+    const opts = orient ? [[T,W],[W,T]] : [[T,W]];
+    opts.forEach(([pt,pw])=>{
+      const a=Math.floor((t+k)/(pt+k)+E), b=Math.floor((w+k)/(pw+k)+E), c=Math.floor((len+k)/(Lp+k)+E);
+      const cnt=a*b*c; if(!best||cnt>best.cnt) best={cnt,a,b,c,pt,pw};
+    });
+    const {cnt,a,b,c,pt,pw}=best;
+    const ua=Math.min(t,a*(pt+k)), ub=Math.min(w,b*(pw+k)), uc=Math.min(len,c*(Lp+k));
+    const used = cnt>0 ? ua*ub*uc : 0;
+    possible += cnt*n;
+    dustDry += (used - cnt*pv)*n;
+    offDry  += (t*w*len - used)*n;
+  }
+  // lumber
+  st.sawn.forEach(r=>{
+    const t0=r.t, w0=r.w, len=r.L*1000, v0=t0*w0*len*r.n; V0+=v0;
+    const t=raw?t0*(1-sT):t0, w=raw?w0*(1-sW):w0, v1=t*w*len*r.n;
+    if(raw){ shrink+=v0-v1; water+=(v0*rawD-v1*dryD)/1e9; }
+    cutBoard(t,w,len,r.n,true);
+  });
+  // logs: always raw; boards sawn thick enough to dry down to the part thickness
+  const tb = T/(1-sT); R.boardT = Math.ceil(tb*2)/2;
+  st.logs.forEach(r=>{
+    const D=r.D*10, Rr=D/2, len=r.L*1000, v0=r.v*1e9; V0+=v0;
+    const m=Math.floor((D+k)/(R.boardT+k)+E);
+    let boards=0, ldust=0;
+    if(m>0){
+      const H=m*R.boardT+(m-1)*k, start=-H/2;
+      for(let i=0;i<m;i++){
+        const y0=start+i*(R.boardT+k), y1=y0+R.boardT, far=Math.max(Math.abs(y0),Math.abs(y1));
+        if(far>=Rr) continue;
+        const bw=2*Math.sqrt(Rr*Rr-far*far);
+        if(i<m-1){ const yg=y1+k/2; ldust += k*2*Math.sqrt(Math.max(0,Rr*Rr-yg*yg))*len; }
+        ldust += 2*k*R.boardT*len;
+        const vb=R.boardT*bw*len; boards+=vb;
+        const t=R.boardT*(1-sT), w=bw*(1-sW), v1=t*w*len;
+        shrink+=vb-v1; water+=(vb*rawD-v1*dryD)/1e9;
+        cutBoard(t,w,len,1,false);
+      }
+    }
+    ldust=Math.min(ldust, Math.max(0,v0-boards));
+    dustRaw+=ldust; offRaw+=Math.max(0,v0-boards-ldust);
+  });
+  const good=Math.floor(possible*q/100+E);
+  offDry += (possible-good)*pv;
+  const m3=x=>x/1e9;
+  Object.assign(R,{ok:true,possible,good,goodVol:m3(good*pv),V0:m3(V0),pct:V0>0?good*pv/V0*100:0,
+    shrink:m3(shrink),water,dust:m3(dustDry+dustRaw),dustKg:m3(dustDry)*dryD+m3(dustRaw)*rawD,
+    off:m3(offDry+offRaw),offKg:m3(offDry)*dryD+m3(offRaw)*rawD, T,W,Lp,k});
+  return R;
+}
+const kg = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
+const int = v => Math.round(v).toLocaleString(cfg.lang==="uk"?"uk-UA":"en-US");
+function estLines(R){
+  if(!R.ok) return [];
+  const e=estIn(), out=[];
+  out.push(`${t("estPart")}: ${fmtN(e.T)}×${fmtN(e.W)}×${fmtN(e.L)} ${t("mm")} · ${t("kerf")} ${fmtN(e.k)} ${t("mm")} · ${t("quality")} ${fmtN(R.q)}%`);
+  out.push(`${t("species")}: ${specName(R.sp)}${R.hasSawn?` · ${t("sawn")}: ${R.raw?t("raw"):t("dry")}`:""}`);
+  out.push(`${t("goodParts")}: ≈ ${int(R.good)} ${t("pcs")} (${f3(R.goodVol)} м³, ${Math.round(R.pct)}%)`);
+  if(R.q<100&&R.possible>0) out.push(`${t("ofPossible")} ${int(R.possible)} ${t("pcs")}`);
+  if(R.hasLogs) out.push(`${t("logs")}: ${t("sawBoards")} ${fmtN(R.boardT)} ${t("mm")} · ${t("logAcc")}`);
+  if(R.shrink>0) out.push(`${t("shrinkW")}: ${f3(R.shrink)} м³ · ${t("water")} ${kg(R.water)} ${t("kg")}`);
+  out.push(`${t("dust")}: ${f3(R.dust)} м³ · ${kg(R.dustKg)} ${t("kg")}`);
+  out.push(`${t("offcuts")}: ${f3(R.off)} м³ · ${kg(R.offKg)} ${t("kg")}`);
+  return out;
+}
+function estRows(R){
+  const rows=[];
+  if(R.shrink>0) rows.push([t("shrinkW"), f3(R.shrink), `${t("water")} ${kg(R.water)}`]);
+  rows.push([t("dust"), f3(R.dust), kg(R.dustKg)]);
+  rows.push([t("offcuts"), f3(R.off), kg(R.offKg)]);
+  return rows;
+}
+function renderEstOut(){
+  const R=estimate(), el=$("estOut"); if(!el) return;
+  if(!R.hasLogs && !R.hasSawn){ el.innerHTML=`<div class="hint">${t("nothing")}</div>`; return; }
+  if(!R.ok){ el.innerHTML=`<div class="hint" style="font-size:14px">${t("estNeed")}</div>`; return; }
+  el.innerHTML=`<div class="estbig"><div><div class="n">≈ ${int(R.good)} <small>${t("pcs")}</small></div><div class="t">${t("goodParts")}</div></div>
+     <div style="text-align:right"><div class="n">${Math.round(R.pct)}<small>%</small></div><div class="t">${f3(R.goodVol)} м³</div></div></div>
+   ${R.possible===0?`<div class="hint" style="color:var(--danger);font-size:13px">${t("estZero")}</div>`:""}
+   ${R.q<100&&R.possible>0?`<div class="hint">${t("ofPossible")} ${int(R.possible)} ${t("pcs")} (${fmtN(R.q)}%)</div>`:""}
+   ${R.hasLogs?`<div class="hint">${t("logs")}: ${t("sawBoards")} <b>${fmtN(R.boardT)} ${t("mm")}</b> · ${t("logAcc")}</div>`:""}
+   <table class="esttab"><thead><tr><th></th><th>м³</th><th>${t("kg")}</th></tr></thead><tbody>`+
+   estRows(R).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")+`</tbody></table>
+   <div class="hint">${t("estNote")}</div>`;
+}
+function openEst(){
+  if(!st.logs.length && !st.sawn.length){ toast(t("nothing")); return; }
+  const e=estIn(), el=$("shEst"); const cur=st.species||cfg.species||"pine";
+  const box=(id,lab,val,ph)=>`<label class="inp"><span>${lab}</span><input id="${id}" inputmode="decimal" placeholder="${ph||""}" value="${fmtN(val)}"></label>`;
+  el.innerHTML=`<div class="grip"></div><h2>${t("estTitle")}</h2>
+   <h3>${t("estPart")}, ${t("mm")}</h3>
+   <div class="estrow">${box("eT",t("thk"),e.T,"25")}${box("eW",t("wid"),e.W,"50")}${box("eL",t("len"),e.L,"400")}</div>
+   <div class="estrow">${box("eK",t("kerf")+", "+t("mm"),e.k)}${box("eQ",t("quality")+", %",e.q)}</div>
+   <h3>${t("species")}</h3><label class="inp" style="margin:0"><select id="eSp">${SPEC.map(s=>`<option value="${s[0]}"${s[0]===cur?" selected":""}>${cfg.lang==="uk"?s[1]:s[2]}</option>`).join("")}</select></label>
+   ${st.sawn.length?`<h3>${t("sawn")}</h3>${seg("edry",[["dry",t("dry")],["raw",t("raw")]],e.dry)}`:""}
+   <div id="eShr" class="estrow" style="${(e.dry==="raw"||st.logs.length)?"":"display:none"}">${box("eST",t("shrink")+" "+t("thk").toLowerCase()+", %",e.sT)}${box("eSW",t("shrink")+" "+t("wid").toLowerCase()+", %",e.sW)}</div>
+   <div class="estout" id="estOut"></div>
+   <button class="btn" id="eDone">${t("done")}</button>`;
+  const map={eT:"T",eW:"W",eL:"L",eK:"k",eQ:"q",eST:"sT",eSW:"sW"};
+  const save=()=>{ cfg.est=Object.assign({},estIn()); persist(); renderEstOut(); };
+  Object.keys(map).forEach(id=>{ const x=$(id); x.oninput=()=>{ estIn()[map[id]]=x.value.replace(/\s/g,"").replace(",","."); save(); }; x.onfocus=()=>{ try{x.select()}catch(_){} }; });
+  $("eSp").onchange=()=>{ st.species=cfg.species=$("eSp").value; save(); };
+  el.querySelectorAll('[data-seg="edry"] button').forEach(b=>b.onclick=()=>{ estIn().dry=b.dataset.v;
+    el.querySelectorAll('[data-seg="edry"] button').forEach(x=>x.classList.toggle("on",x===b));
+    $("eShr").style.display=(b.dataset.v==="raw"||st.logs.length)?"":"none"; save(); });
+  $("eDone").onclick=closeSheets;
+  renderEstOut(); openSheet("shEst");
+  if(!e.T) setTimeout(()=>{ try{$("eT").focus()}catch(_){} },250);
+}
+$("bEst").onclick=openEst;
+function estReady(){ return st.est && (st.logs.length||st.sawn.length) && estimate().ok; }
 
 function reportText(){
   const d=new Date(), p=num(cfg.price);
@@ -870,6 +1016,7 @@ function reportText(){
   }
   if(st.logs.length && st.sawn.length) lines.push("", `${t("total")}: ${f3(grand)} м³`);
   if(p>0) lines.push(`${t("money")}: ${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur} (${fmtN(cfg.price)} ${cfg.cur}${t("perM3")})`);
+  if(estReady()){ lines.push("", "— "+t("estTitle")+" —"); estLines(estimate()).forEach(l=>lines.push(l)); }
   if(st.logs.some(r=>r.src==="formula")) lines.push("* "+t("outOfTable"));
   return lines.join("\n");
 }
@@ -951,6 +1098,22 @@ function buildPdf(){
     F("normal",10); doc.text(`${t("money")} · ${f3(grand)} м³ · ${fmtN(cfg.price)} ${cfg.cur}${t("perM3")}`, L+3, y+1.5);
     F("bold",13); doc.text(`${fmtMoney(sumAmt(st.logs)+sumAmt(st.sawn))} ${cfg.cur}`, R-3, y+1.5, {align:"right"}); y+=12;
   }
+  if(estReady()){
+    const E=estimate(); const ls=estLines(E);
+    if(y>BOT-60) newPage();
+    F("bold",12); doc.setTextColor(...green); doc.text(t("estTitle"), L, y); y+=6; doc.setTextColor(30);
+    F("normal",9.5); ls.slice(0,2).forEach(l=>{ doc.text(l, L, y); y+=5; });
+    doc.setFillColor(238,244,239); doc.rect(L,y-4,R-L,10,"F");
+    F("bold",12); doc.text(`${t("goodParts")}: ≈ ${int(E.good)} ${t("pcs")}`, L+3, y+2.5);
+    F("normal",10); doc.text(`${f3(E.goodVol)} м³ · ${Math.round(E.pct)}%`, R-3, y+2.5, {align:"right"}); y+=12;
+    F("normal",9.5);
+    if(E.q<100){ doc.text(`${t("ofPossible")} ${int(E.possible)} ${t("pcs")} (${fmtN(E.q)}%)`, L, y); y+=5; }
+    if(E.hasLogs){ doc.text(`${t("logs")}: ${t("sawBoards")} ${fmtN(E.boardT)} ${t("mm")} · ${t("logAcc")}`, L, y); y+=5; }
+    y+=1; doc.setFillColor(235,231,221); doc.rect(L,y-4.3,R-L,6.4,"F"); F("bold",9);
+    doc.text("м³", 130, y, {align:"right"}); doc.text(t("kg"), R, y, {align:"right"}); y+=6.4; F("normal",10);
+    estRows(E).forEach(r=>{ doc.text(r[0], L, y); doc.text(r[1], 130, y, {align:"right"}); doc.text(r[2], R, y, {align:"right"}); y+=6; });
+    F("normal",8); doc.setTextColor(120); doc.text(doc.splitTextToSize(t("estNote"), R-L), L, y+1); doc.setTextColor(30); y+=10;
+  }
   if(st.logs.some(r=>r.src==="formula")){ F("normal",8); doc.setTextColor(120); doc.text("* "+t("outOfTable"), L, y); }
   const n=doc.getNumberOfPages();
   for(let i=1;i<=n;i++){ doc.setPage(i); F("normal",8); doc.setTextColor(140);
@@ -1015,7 +1178,7 @@ $("kbHide").onclick=()=>setKb(true);
 $("kbShow").onclick=()=>setKb(false);
 recompute(); renderAll(); setKb(kbHidden);
 try{ if("serviceWorker" in navigator && location.protocol==="https:" && !/googleusercontent|script\.google/.test(location.host)) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
-window.__liskub = {logVol, gostVol, cyl, cfg, press, buildPdf, get st(){return st}};
+window.__liskub = {logVol, gostVol, cyl, cfg, press, buildPdf, estimate, reportText, get st(){return st}};
 })();
 </script>
 </body>
